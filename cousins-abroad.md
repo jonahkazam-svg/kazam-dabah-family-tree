@@ -94,6 +94,8 @@ The Kazam line now reaches one step further, on family memory alone. Eleanor, re
 
 ## How this was graded, and what to do next
 
+**What this report leaves out, and why.** It covers places outside the United States and Israel because that is what was asked for. That is a choice about this report, not about the tree. The tree holds relatives wherever they lived: the Hedaya and Kassin families in Jerusalem and Brooklyn, the Labaton descendants in New York, the Altshulers in Paterson, the Dabahs and Yagodas in New York. Nobody is left out of it for living in one country rather than another, and every one of them is held to the same test, with documented links kept apart from proposed ones.
+
 **The grading.** Good means two sources that were made for different reasons agree, or a government or institutional record exists. Medium means one compiled family tree says it and nothing contradicts it. Nothing here is proof. A compiled tree is a researcher’s conclusion, not a document, and farhi.org’s two Labaton trees disagree with each other often enough to prove the point: they give Rabbi Eliezer’s death as 1855 and 1885, his brother Helphon’s as 1824 and 1847, and Abraham of Manchester two different birthdays.
 
 **The weak point in everything above.** Jonah’s own descent from Rabbi Haim Mordecai runs Gilsom, Solomon Eliezer, Eliezer. The JewishGen article independently says Rabbi Eliezer had two sons, Solomon and Meir, which supports the middle step, although that sentence carries no footnote. Gilsom being Solomon’s daughter comes only from farhi.org. One marriage certificate or one Aleppo record naming Gilsom’s father would lift every branch in this report at once, and nothing else would.
