@@ -47,6 +47,9 @@ a{color:inherit;text-underline-offset:3px}
 .p.proposed{background:var(--card);color:var(--ink);border:3px dashed var(--prop)}
 .p.added{box-shadow:inset 0 0 0 3px var(--prop)}
 .tag{display:inline-block;font:700 13px Assistant,sans-serif;border-radius:5px;padding:1px 7px;background:var(--prop);color:#fff;vertical-align:1px}
+#sheet .acts{background:var(--stone);border-radius:11px;padding:11px 12px;display:grid;gap:8px}
+#sheet .acts b{font-size:15px}
+#sheet .acts button{background:var(--page)}
 #sheet .warn{background:var(--stone);border-inline-start:4px solid var(--prop);padding:9px 12px;border-radius:0 9px 9px 0;font-size:15px}
 .gap{position:absolute;width:150px;height:44px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.15;font-weight:600;background:var(--stone)}
 .p.other{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -144,8 +147,9 @@ form input,form textarea,form select{border:2px solid var(--line);border-radius:
 </style>
 <section id="queue"><div class="wrap">
   <h2>Additions from the family</h2>
+  <p>Search for your own name, open your card, and the first thing on it is Add spouse, Add child, Add sibling and Add parents. The same buttons sit on everyone’s card, so you can fill in an aunt’s children or a cousin’s husband just as easily.</p>
   <p id="qnote"></p>
-  <div class="bar"><button class="b main" id="newp">Add a person</button><button class="b" id="expp">Download these additions</button><button class="b" id="impp">Import additions</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
+  <div class="bar"><button class="b main" id="newp">Add yourself, then your family</button><button class="b" id="expp">Download these additions</button><button class="b" id="impp">Import additions</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
   <div id="qlist"></div>
 </div></section>
 <section id="all"><div class="wrap">
@@ -934,10 +938,9 @@ function sheet(){const s=$('sheet');if(!sel&&!form){s.hidden=true;return}s.hidde
   const wk=weakFor(sel),W=wk.length?`<p class="warn">This relationship is not proved. It depends on ${wk.map(esc).join(', and on ')}.</p>`:'';
   const prov=(p.st==='proposed'||p.st==='added')?`<p class="warn">${p.st==='proposed'?'Waiting for review.':'Added by the family.'} ${p.by?'Sent in by '+esc(p.by)+'. ':''}${p.at?'On '+esc(p.at)+'. ':''}${p.why?'<br>How they know: '+esc(p.why):''}</p>`:'';
   const when=(d,pl)=>[d,pl].filter(Boolean).map(esc).join(', ');
-  s.innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>${esc(p.n)}</h2><p class="rel">${esc(relFull(sel))}${p.st==='proposed'?' <span class="tag">proposed</span>':p.st==='added'?' <span class="tag">added</span>':''}</p>${W}<dl>${p.aka?`<dt>Also</dt><dd>${esc(p.aka)}</dd>`:''}${p.b||p.bp?`<dt>Born</dt><dd>${when(p.b,p.bp)}</dd>`:''}${p.d||p.dp?`<dt>Died</dt><dd>${when(p.d,p.dp)}</dd>`:''}${p.w&&!p.b&&!p.d?`<dt>Lived</dt><dd>${esc(p.w)}</dd>`:''}<dt>Basis</dt><dd>${S}</dd></dl>${p.note?`<p>${esc(p.note)}</p>`:''}${prov}
+  s.innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>${esc(p.n)}</h2><p class="rel">${esc(relFull(sel))}${p.st==='proposed'?' <span class="tag">proposed</span>':p.st==='added'?' <span class="tag">added</span>':''}</p>${W}<div class="acts"><b>Add to ${esc(first(sel))}’s side of the tree</b><div class="names"><button data-new="sp">Add spouse</button><button data-new="kid">Add child</button><button data-new="sib">Add sibling</button>${P[p.f]?'':'<button data-new="f">Add father</button>'}${P[p.m]?'':'<button data-new="m">Add mother</button>'}<button data-edit>Suggest a correction</button>${p.st==='added'&&store?'<button data-del>Remove</button>':''}</div></div><dl>${p.aka?`<dt>Also</dt><dd>${esc(p.aka)}</dd>`:''}${p.b||p.bp?`<dt>Born</dt><dd>${when(p.b,p.bp)}</dd>`:''}${p.d||p.dp?`<dt>Died</dt><dd>${when(p.d,p.dp)}</dd>`:''}${p.w&&!p.b&&!p.d?`<dt>Lived</dt><dd>${esc(p.w)}</dd>`:''}<dt>Basis</dt><dd>${S}</dd></dl>${p.note?`<p>${esc(p.note)}</p>`:''}${prov}
   ${pt.length>2?names('How they connect',pt):''}${names('Parents',[p.f,p.m].filter(x=>P[x]))}${names('Married to',spouses(sel))}${names('Siblings',sibs(sel).map(x=>x.id))}${names('Children',kids(sel).map(x=>x.id))}
   ${p.src?.length?`<p>Source: ${p.src.filter(x=>/^https:/.test(x[1])).map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join(', ')}</p>`:''}
-  <div class="names"><button data-edit>Suggest a correction</button>${P[p.f]?'':'<button data-new="f">Add father</button>'}${P[p.m]?'':'<button data-new="m">Add mother</button>'}<button data-new="sib">Add sibling</button><button data-new="sp">Add spouse</button><button data-new="kid">Add child</button>${p.st==='added'&&store?'<button data-del>Remove</button>':''}</div>
   ${sel!==me?`<button class="b" data-me>Show how everyone relates to ${esc(first(sel))}</button>`:''}`;s.scrollTop=0}
 function sheetForm(){const f=form,p=f.v,lab={f:'Father of ',m:'Mother of ',sib:'Brother or sister of ',sp:'Husband or wife of ',kid:'Child of '};
   $('sheet').innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>${f.how==='edit'?'Edit '+esc(P[f.of].n):lab[f.how]+esc(P[f.of].n)}</h2><form id="frm">
@@ -1039,7 +1042,7 @@ $('home').onclick=()=>{scale=innerWidth<700?.78:1;me='jonah';sel='';form=null;dr
 $('fit').onclick=()=>{zoom(Math.min(V.clientWidth/WW,V.clientHeight/HH));V.scrollLeft=(WW*scale-V.clientWidth)/2;V.scrollTop=0};
 $('sibs').onclick=()=>{const has=[...up('jonah').keys()].filter(i=>i!=='jonah'&&sibs(i).length),o=has.every(i=>openS.has(i));openS=new Set(o?[]:has);$('sibs').textContent=o?'Open siblings':'Close siblings';$('sibs').setAttribute('aria-pressed',!o);draw();go(sel&&nodes[sel]?sel:'jonah',false)};
 $('unc').onclick=()=>{noU=!noU;$('unc').textContent=noU?'Show uncertain':'Hide uncertain';$('unc').setAttribute('aria-pressed',noU);if(noU&&sel&&P[sel].st==='claim'){sel='';sheet()}const t=nodes.jonah;const sx=V.scrollLeft-t.x*scale,sy=V.scrollTop-t.y*scale;draw();V.scrollLeft=nodes.jonah.x*scale+sx;V.scrollTop=nodes.jonah.y*scale+sy};
-$('newp').onclick=()=>{$('q').scrollIntoView({block:'center'});$('q').focus();toast('Find the relative they belong to, then use Add father, Add sibling, Add child and so on.')};
+$('newp').onclick=()=>{$('q').scrollIntoView({block:'center'});$('q').focus();toast('Type your own name, open your card, then use Add spouse or Add child at the top of it.')};
 $('expp').onclick=()=>{const n='Kazam-Dabah additions.json',t=JSON.stringify({kind:'kazam-dabah-proposals',v:1,at:today(),items:Object.values(props)},null,1);if(!dl(n,t))toast('The download was blocked by the browser.')};
 $('impp').onclick=()=>$('impf').click();
 $('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';

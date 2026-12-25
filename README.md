@@ -43,8 +43,10 @@ family** (sent in and approved).
 
 ## Adding people
 
-Anyone can open the form on any person's card and propose a father, mother, sibling, spouse or child,
-or a correction. The form requires the new person's details, **how you know this** and **your name**.
+Search for your own name, open your card, and the first thing on it is **Add spouse**, **Add child**,
+**Add sibling** and, where they are missing, **Add father** and **Add mother**. The same buttons sit at
+the top of everyone's card, so an aunt can fill in her own children, a cousin can add a husband, and
+anyone can correct a detail with **Suggest a correction**. The form requires the new person's details, **how you know this** and **your name**.
 Proposals appear in the tree straight away, dashed and labelled *proposed*, and in the
 **Additions from the family** section at the bottom, which is the permanent record: who sent each
 one in, when, on what evidence, and whether it was approved or declined and why. Nothing proposed
