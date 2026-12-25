@@ -43,7 +43,7 @@ reaches the GEDCOM until it is approved.
 
 **Where the proposals go depends on where the page is running.**
 
-| | Shared copy (the Claude artifact) | This repository, opened as a file or from a web host |
+| | Shared copy (the Claude artifact) | This repository, opened from GitHub Pages or as a local file |
 | --- | --- | --- |
 | Where a proposal is stored | Shared database behind the page | That one browser only (localStorage) |
 | Who else can see it | Everyone who can open the page | Nobody |
@@ -57,20 +57,23 @@ the shared copy. That is a workable round trip, not shared persistence, and the 
 
 ### What real multi-person contribution would need here
 
-One of:
+GitHub Pages serves this page to anyone, but Pages is static hosting: there is no server to receive a
+submission, so the page on Pages still cannot share anything between visitors. Making the repository
+public changed who can read the tree, not where additions go. For additions that reach other people,
+one of:
 
-1. **Use the shared copy** and give each relative Contributor access to that one page. No new
-   infrastructure. Limit: everyone needs a Claude account, and sharing is a visibility decision Jonah
-   has not made. Nobody can submit today, because the page is private to him.
-2. **A backend of your own** — a small API with a database (for example a Cloudflare Worker with D1,
-   or Supabase) that the page posts proposals to, plus a write key and some spam control. This repo
-   can stay private; the page would be hosted separately.
-3. **GitHub as the backend** — proposals submitted as issues or pull requests through a form. This
-   needs GitHub Pages, and **Pages on a private repository requires a paid plan**; on a free account
-   the repository would have to be public, which would publish living relatives' names. Not
-   recommended for this.
+1. **Use the shared copy** and give each relative Contributor access to that one page. Nothing new to
+   run. Limits: everyone needs a Claude account, and the page is still private to Jonah, so nobody can
+   submit until he shares it.
+2. **GitHub itself, by hand** — now that the repository is public, any relative with a GitHub account
+   can open an issue describing the person they want added, and Jonah enters approved ones. The
+   review trail is the issue thread. No new service, no new access, and no code change; the cost is
+   that Jonah does the typing.
+3. **A backend of your own** — a small API with a database that the page posts proposals to, plus a
+   write key and spam control. This is the only option that makes the Pages copy genuinely shared,
+   and it means running a service.
 
-No option is enabled by anything in this repository on its own.
+Nothing in this repository enables any of these by itself.
 
 ## Sources independent of the compiled trees
 
@@ -106,5 +109,15 @@ farhi.org, Roffé's book and Alberto Diwan's history draw on one another and are
 
 ## Privacy
 
-This repository is private and names living relatives. Please keep it private: making it public, or
-enabling Pages on a free plan, would publish those names.
+**This repository is public, and GitHub Pages serves the tree at a public address.** It names several
+hundred living people: Jonah's immediate family, and relatives carried over from farhi.org, which
+publishes those names too but does not tie them to this family or offer them as one downloadable
+file. `kazam-dabah.ged` is that single file, and anyone can take it.
+
+Living people here carry names and relationships. Jonah's sisters have no dates or details. Most
+dates belong to people who have died.
+
+If that is not what was intended, the repository can be made private again in Settings, which also
+turns Pages off. Note that making it private later does not undo any copy already taken. The
+alternative, if the page should stay public, is to publish a version with living people reduced to
+initials or left out, and keep the full tree in the shared Claude copy.
