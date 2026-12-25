@@ -95,9 +95,12 @@ farhi.org, Roffé's book and Alberto Diwan's history draw on one another and are
 4. JewishGen's Syria collection (Aleppo marriages, britot, eulogies) is a possible follow-up; its
    results need a login and none has been inspected.
 5. For the Kazam line, which stops at Khedoori: a United States naturalisation file, ship manifest or
-   draft card would name his parents. farhi.org has 83 Khazzams and no Khedoori, and its one Eliahou
-   Khazzam who also used Kazam (b. 1919, d. before 2006) is a different man from the brother Jonah's
-   father tentatively remembers drowning in the Tigris in the 1950s.
+   draft card would name his parents. All 83 Khazzam entries on farhi.org were looked at and none
+   shows Khedoori as a given name, but that list hides suffixes and aliases, so it does not close the
+   question. Its one Eliahou Khazzam who also went by Kazam (b. 25 June 1919 Baghdad, death given
+   only as before 2006) remains an open candidate for the brother Jonah's father tentatively
+   remembers drowning in the Tigris in the 1950s: an upper bound of 2006 does not rule that out. A
+   precise death date, place or cause for him would settle it.
 6. Report the errors found to farhi.org: the 1954 Dabah marriage, Luis Eliezer Labaton's 1971–1887
    dates, Rabbi Isaac Labaton's 1912–1911 dates.
 
