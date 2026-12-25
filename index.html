@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kazam–Dabah family tree</title>
+<meta name="claude:search" content="An interactive family tree (genealogy, ancestry chart, pedigree) of the Kazam, Dabah, Labaton, Silverstein, Brenman and Altshuler families, with a proposed route back eleven generations and possible relatives in Mexico, Argentina, Brazil, Italy, Belgium and England. Unproven links are marked. Tap a person to see how they relate, their dates, relatives and sources, open siblings, search names, and add or correct relatives. Coloured cards on a honey-coloured ground, with bars, open questions and a directory below.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<style>
+/* Aleppo honey limestone as the ground, tile colours for the families, an eight-point star at each marriage */
+:root{color-scheme:light dark;--stone:light-dark(#ffdf8a,#2b2110);--page:light-dark(#fffdf8,#17140d);--ink:light-dark(#1c160a,#f8eed6);--soft:light-dark(#5b4c2a,#cdbd96);--line:light-dark(#7a5f1f,#a58c4e);--card:light-dark(#fffdf8,#3a2f1a);--rule:light-dark(#e6d7ae,#463a21);
+--kazam:light-dark(#b3123f,#cf3560);--dabah:light-dark(#1a45a6,#3f69cf);--labaton:light-dark(#0b6a66,#127a74);--silver:light-dark(#5c2a70,#874ca0);--brenman:light-dark(#8a3d00,#b35610);--dayan:light-dark(#4a4a12,#73731f);--prop:light-dark(#8a2a6b,#c05aa0);--other:var(--card)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 Assistant,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Assistant,sans-serif;line-height:1.08;margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:21px}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:18px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.b{min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:600}
+.b.main{background:var(--ink);color:var(--page)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--stone)}
+#top header{padding-block:22px 12px;display:grid;gap:6px}
+#top header p{max-width:62ch;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:6px 10px;align-items:center}
+.find{position:relative;flex:1 1 210px;max-width:340px}
+.find input{width:100%;height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:0 14px;font-size:16px}
+#hits{position:absolute;z-index:6;inset:50px 0 auto;background:var(--card);border:2px solid var(--ink);border-radius:10px;max-height:290px;overflow:auto}
+#hits button{display:block;width:100%;text-align:start;border:0;background:none;padding:9px 14px;min-height:44px;line-height:1.25}
+#hits button:hover{background:var(--stone)}#hits small{display:block;font-size:14px;color:var(--soft)}
+#view{height:clamp(430px,68svh,780px);overflow:auto;touch-action:pan-x pan-y;cursor:grab;border-block:2px solid var(--ink);overscroll-behavior-x:contain}
+#view.drag{cursor:grabbing;user-select:none}
+#size{position:relative;overflow:hidden}#world{position:absolute;transform-origin:0 0;left:0;top:0}
+#world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.p{position:absolute;width:142px;height:78px;border:0;border-radius:9px;padding:5px 8px;color:#fff;background:var(--other);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.14;font-size:15px;font-weight:700}
+.p span{font-size:13.5px;font-weight:400;margin-top:3px}
+.p.kazam{background:var(--kazam)}.p.dabah{background:var(--dabah)}.p.labaton{background:var(--labaton)}.p.silver{background:var(--silver)}.p.brenman{background:var(--brenman)}.p.dayan{background:var(--dayan)}.p.claim{background:var(--stone);color:var(--ink);border:3px dotted var(--ink)}
+.p.proposed{background:var(--card);color:var(--ink);border:3px dashed var(--prop)}
+.p.added{box-shadow:inset 0 0 0 3px var(--prop)}
+.tag{display:inline-block;font:700 13px Assistant,sans-serif;border-radius:5px;padding:1px 7px;background:var(--prop);color:#fff;vertical-align:1px}
+#sheet .warn{background:var(--stone);border-inline-start:4px solid var(--prop);padding:9px 12px;border-radius:0 9px 9px 0;font-size:15px}
+.gap{position:absolute;width:150px;height:44px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.15;font-weight:600;background:var(--stone)}
+.p.other{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.p.likely{outline:2px dashed var(--ink);outline-offset:2px}
+.p.me{box-shadow:0 0 0 4px var(--ink)}
+.p.sel{box-shadow:0 0 0 3px var(--stone),0 0 0 7px var(--ink)}
+.p.chip,.p.ghost{background:var(--stone);color:var(--ink);font-size:14.5px;font-weight:600;border:2px solid var(--line)}
+.p.chip{width:88px;border-radius:40px}.p.ghost{border-style:dashed}
+.stage{position:relative;scroll-margin-top:0}.z{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px}.z .b{width:46px;padding:0;background:var(--page);font-size:22px}
+::placeholder{color:var(--soft);opacity:1}
+@media(max-width:600px){#top header{padding-block:16px 8px}#top header p{font-size:17px;line-height:1.38}.find{flex-basis:100%;max-width:none}.bar .b{padding-inline:12px}}
+#sheet{position:fixed;z-index:9;background:var(--page);border:2px solid var(--ink);inset:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0;max-height:54svh;overflow:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+@media(min-width:900px){#sheet{inset:16px 16px 16px auto;width:390px;max-height:none;border-radius:16px;border-bottom:2px solid var(--ink)}}
+#sheet .x{position:sticky;top:0;justify-self:end;margin-bottom:-56px;z-index:1;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--page);font-size:22px;line-height:1}
+#sheet h2{font-size:27px;padding-inline-end:54px}
+#sheet .rel{font-size:18px;font-weight:700}
+#sheet dl{margin:0;display:grid;grid-template-columns:78px 1fr;gap:4px 10px}#sheet dt{color:var(--soft)}#sheet dd{margin:0}
+.names{display:flex;flex-wrap:wrap;gap:6px}.names button{min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:none;padding:4px 12px;font-weight:600;text-align:start;line-height:1.2}
+.grp{display:grid;gap:5px}.grp b{font-size:15px;color:var(--soft);font-weight:600}
+form{display:grid;gap:10px}form label{display:grid;gap:3px;font-weight:600;font-size:15px}
+form input,form textarea,form select{border:2px solid var(--line);border-radius:9px;background:var(--card);padding:8px 11px;font-size:16px;min-height:44px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;z-index:12;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:8px 10px 8px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;max-width:92vw}
+#toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;min-height:40px}
+</style>
+<main id="top">
+  <header class="wrap">
+    <h1>Kazam–Dabah family tree</h1>
+    <p>More than seven hundred people, and a proposed route back eleven generations to Ovadia Dayan of Aleppo. Only the last four generations are established. Everything older is a route the records suggest and nothing yet proves, so relationships along it are marked <b>Proposed</b>. The families who left Aleppo for Mexico, Argentina, Brazil, Italy, Belgium, England and Panama are in here as possible relatives on that same route, not as established cousins. Links resting on tradition alone are marked uncertain.</p>
+    <div class="bar">
+      <div class="find"><input id="q" type="search" placeholder="Find a relative" aria-label="Find a relative" autocomplete="off"><div id="hits" hidden></div></div>
+      <button class="b" id="home">Jonah</button><button class="b" id="fit">Whole tree</button><button class="b" id="sibs" aria-pressed="false">Open siblings</button>
+    </div>
+  </header>
+  <div class="stage"><div class="z"><button class="b" id="in" aria-label="Zoom in">+</button><button class="b" id="out" aria-label="Zoom out">−</button><button class="b" id="unc" aria-pressed="false" style="width:auto;font-size:16px;padding-inline:12px">Hide uncertain</button></div><div id="view" tabindex="0" aria-label="Family tree. Scroll to move around, tap a person for details."><div id="size"><div id="world"></div></div></div></div>
+</main>
+<aside id="sheet" aria-live="polite" hidden></aside>
+<div id="toast" role="status" hidden></div>
+
+<style>
+#far{padding-block:46px 40px}#far .wrap{display:grid;gap:20px}
+.row{display:grid;gap:4px 22px;grid-template-columns:minmax(0,1fr)}
+.row h3 span{font:400 17px Assistant,sans-serif;color:var(--soft);margin-inline-start:8px}.row .t{height:22px;border-radius:6px;margin-top:7px}
+@media(min-width:900px){.row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+</style>
+<section id="far"><div class="wrap">
+  <h2>How far back each family goes</h2>
+  <div id="bars" style="display:grid;gap:20px"></div>
+</div></section>
+
+<style>
+#open{background:var(--stone);padding-block:46px}
+#open ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+#open li{display:grid;gap:6px;align-content:start}
+</style>
+<section id="open"><div class="wrap">
+  <h2>What is uncertain, and why</h2>
+  <ol>
+    <li><h3>The line to King David</h3><p>farhi.org records Mordecai Labaton’s wife as a daughter of Ovadia Dayan. The Dayans of Aleppo claimed descent from King David, and Rabbi Moshe Dayan printed the full list of names in 1879. The Encyclopaedia Judaica calls it a claim, and traces the family to Josiah Hasan ben Zakkai in the 900s. No list found so far shows where Ovadia fits, so treat everything above him as tradition.</p></li>
+    <li><h3>Avraham Labaton of 1525</h3><p>He is the first Labaton on record, a rabbi in Aleppo in 1525. Families of that name are thought to come from Torrelobatón in Spain. One tree makes him Helfon’s grandfather, which is impossible across 225 years. JewishGen says the exact link can’t be found.</p></li>
+    <li><h3>Mordecai Labaton, died 1789</h3><p>Only one of farhi.org’s two Labaton trees names him as Helfon’s father. The other leaves the father’s name blank, and JewishGen starts with Helfon.</p></li>
+    <li><h3>Dates that disagree</h3><p>Eliezer Labaton died in 1855 or 1885, and his brother Helphon in 1824 or 1847, depending on the source. Both are shown.</p></li>
+    <li><h3>Where the older lines stop</h3><p>Nothing found goes past Khedoori and Daisy, Jacob and Altie Altshuler, Max and Sonia Silverstein, or Isaac Manobla Dabah. Still missing: Daisy’s and Raine’s maiden names, and Morris Brenman’s parents. A Zelig Brenman appears in the January 2020 bulletin of the Morristown synagogue that mourned Bonnie, so he may be Morris’s relative.</p></li>
+    <li><h3>Everything rests on Gilsom</h3><p>Her being Solomon Eliezer’s daughter is the link that carries every Labaton cousin here, and only farhi.org says it, citing a GEDCOM submitted by Sarina Roffe and Ancestry member trees rather than a record. Whether the Moshe Haim Dabah on that site is Jonah’s great-grandfather is a second unproved step. Anyone whose relationship is marked Proposed is reached through one of them.</p></li>
+    <li><h3>How far back the Kazam line goes</h3><p>Three generations, and no further. Nothing found names Khedoori’s parents. farhi.org lists 83 Khazzams, none called Khedoori, and its one Eliahou Khazzam who also went by Kazam was born in 1919 and died before 2006, so he is not the brother Jonah’s father tentatively remembers drowning in the Tigris in the 1950s. The next places to look are United States records that would name his parents: a naturalisation file, a ship manifest or a draft card.</p></li>
+    <li><h3>Khedoori’s burial record</h3><p>New Montefiore Cemetery has a Khedoori Kazam whose age and date match the death index, buried with the Iraq American Society, and a Daisy and an Elias Kazam elsewhere in the grounds. None of those entries names a relative, so they match without proving identity. New York State sells uncertified genealogy copies of death certificates at least fifty years old for a 22 dollar three-year search, taking eight months or more, and New York City deaths are not in its holdings. A burial in West Babylon does not say where he died, so the municipality has to be found first.</p></li>
+    <li><h3>Yvette’s seven</h3><p>Jonah remembers his great-grandmother having seven siblings, among them Marcel, Linda, Isaac and Edward. farhi.org has her as the only child of Ezra Marcos and Rachel Missri, and nobody in its Marcos entries fits. A Marcos Isaac Massri on the site has different parents and is not him. The missing siblings are a gap in the record, not evidence against the family’s memory.</p></li>
+    <li><h3>The cousins abroad</h3><p>Most of the Mexican, Argentine, Brazilian and Manchester relatives here come from farhi.org alone. Three outside records back parts of it: a Milan archive interview with Joseph Djemal, the Sao Paulo Chevra Kadisha burial entries for Youssef and Linda Soued, and the England and Wales marriage index for Abraham Labaton and Bahie Shalom at Prestwich in 1920. Everything else is one compiled tree.</p></li>
+    <li><h3>The book to check</h3><p>Sarina Roffé’s Branching Out from Sepharad has chapters on Mordecai and Eliezer Labaton’s descendants and on Isaac Manobla Dabah’s. It looks like the source behind farhi.org’s version. Penn’s library lists a copy.</p></li>
+    <li><h3>Khazzams ruled out</h3><p>farhi.org has 83 Khazzam entries and no Khedoori. The Ezra Khazzam with full dates (Baghdad 1915 to 2010) had four sons, none named Josh or Noah. Most dated Khazzams there were born in Baghdad, so the family likely came from there too.</p></li>
+    <li><h3>Mistakes to report to farhi.org</h3><p>It dates Haim and Gilsom Dabah’s marriage to 1954, the year she died and 49 years after their first child. Joia’s husband and children are missing, and its spouse entries for Chana don’t match her married name, Rapaport, so that is left blank here.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#all{padding-block:46px 20px}#dir{columns:4 210px;column-gap:34px;margin-top:22px}
+#dir details{margin-bottom:18px}#dir summary{font:600 21px "Reem Kufi",Assistant,sans-serif;min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer}#dir summary::before{content:'+';width:1em}#dir details[open] summary::before{content:'−'}@media(max-width:600px){#dir details{margin-bottom:0;border-bottom:2px solid var(--ink)}}
+#dir button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--rule);background:none;min-height:44px;padding:7px 0;line-height:1.25}
+#dir small{font-size:14px;color:var(--soft);display:block}
+#src{padding-block:26px 90px}#src ul{padding-inline-start:20px;columns:2 330px;column-gap:40px}#src li{margin-bottom:9px;break-inside:avoid}
+#src h2{margin-bottom:14px}
+</style>
+<style>
+#queue{padding-block:40px;border-top:2px solid var(--ink)}
+#queue .bar{padding-block:12px 0}
+#qnote{max-width:62ch}
+#qlist{margin-top:18px;display:grid;gap:14px}
+.q{border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:7px;background:var(--card)}
+.q h3{font-size:19px}
+.q dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:3px 10px;font-size:15px}
+.q dt{color:var(--soft)}.q dd{margin:0}
+.q.done{opacity:.72;background:none}
+.qst{font:700 14px Assistant,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+</style>
+<section id="queue"><div class="wrap">
+  <h2>Additions from the family</h2>
+  <p id="qnote"></p>
+  <div class="bar"><button class="b main" id="newp">Add a person</button><button class="b" id="expp">Download these additions</button><button class="b" id="impp">Import additions</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
+  <div id="qlist"></div>
+</div></section>
+<section id="all"><div class="wrap">
+  <h2><span id="count">Everyone</span> in the tree</h2>
+  <div class="bar" style="padding-block:14px 0"><button class="b main" id="ged" hidden>Download for Ancestry or MyHeritage (.ged)</button></div>
+  <div id="dir"></div>
+</div></section>
+<section id="src"><div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.farhi.org/genealogy/getperson.php?personID=I1935&tree=Roffe">Les Fleurs de l’Orient, Ezra Dabah</a>: the Dabah, Labaton and Marcos lines</li>
+    <li><a href="https://www.jewishgen.org/Rabbinic/journal/labaton.htm">JewishGen, Labaton rabbinic dynasty</a>: Haim Mordecai, his sons, and Eliezer’s sons Solomon and Meir</li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1055163/000149315222014261/formsc13d.htm">Kidpik Schedule 13D, 2022</a>: Ezra Dabah’s children, son-in-law Josh Kazam and mother-in-law Raine Silverstein</li>
+    <li><a href="https://www.ancestry.com/search/categories/bmd_marriage/?name=_Dabah">New York marriage license index</a>: Joia Dabah with Joshua Avrom Kazam, Eve Jasmine Dabah with Jason Matthew Yagoda</li>
+    <li><a href="https://longislandpress.com/stanley-oscar-silverstein-91">Long Island Press obituary</a>: Stanley Silverstein, his parents, brother and four daughters</li>
+    <li><a href="https://en.wikipedia.org/wiki/Stanley_Silverstein">Wikipedia, Stanley Silverstein</a>: Vilna, Havana and the start of Nina Footwear</li>
+    <li><a href="https://www.bloomberg.com/news/articles/1992-08-23/is-this-any-way-to-run-the-family-business">Businessweek, 1992</a>: Haim Dabah and Gitano</li>
+    <li><a href="https://www.ancientfaces.com/person/khedoori-kazan-birth-1905-death-1971/11104821">AncientFaces</a> and the <a href="https://www.ancestry.com/search/categories/bmd_death/?name=_kazam">Ancestry death index</a>: Khedoori’s dates</li>
+    <li><a href="https://vinnews.com/2020/07/21/r-elias-kazam-%D7%96%D7%9C/">VINnews, July 2020</a> and <a href="https://www.doximity.com/pub/jonathan-kazam-md">Doximity</a>: Elias Kazam’s family</li>
+    <li><a href="https://obits.nj.com/us/obituaries/starledger/name/rosalind-berman-obituary?id=24807517">Star-Ledger obituary, Rosalind Berman</a>: Bonnie’s parents, brother and sister, and her children Joshua, Abigail and Noah</li>
+    <li><a href="https://www.dignitymemorial.com/obituaries/livingston-nj/bonnie-kazam-8954918">Dignity Memorial</a>: Bonnie Brenman Kazam’s dates</li>
+    <li><a href="https://www.geni.com/people/Jacob-B-Altshuler/6000000096391585009">Geni, Jacob Altshuler</a> and <a href="https://en.wikipedia.org/wiki/Kenneth_Z._Altshuler">Wikipedia, Kenneth Altshuler</a>: the Altshulers of Paterson</li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dayyan">Encyclopaedia Judaica, Dayyan</a> and <a href="https://momentmag.com/king-davids-genes-2/">Moment magazine</a>: the Dayan family and its claim</li>
+    <li><a href="https://www.farhi.org/Documents/our-fantastic-journey-alberto_diwan.html">Alberto Diwan’s Labaton history</a> and <a href="https://referenceworks.brillonline.com/browse/encyclopedia-of-jews-in-the-islamic-world/alpha/l">Brill’s Encyclopedia of Jews in the Islamic World</a>: Avraham and Haim Mordecai</li>
+    <li><a href="https://www.inquirer.com/philly/obituaries/20120320_Mike_Silverstein___Shoe-company_founder.html">Philadelphia Inquirer</a>: Mike Silverstein’s birth in Vilna</li>
+    <li><a href="https://newmontefiorecemetery.org/search">New Montefiore Cemetery interment search</a>: Khedoori, Daisy and Elias Kazam, and the Iraq American Society burial</li>
+    <li><a href="https://digital-library.cdec.it/cdec-opac/person/detail/person-CDEC201-5265/djemal-joseph">CDEC Digital Library, Milan</a>: Joseph Djemal, his move to Italy in 1957, and his family with Rina Soued</li>
+    <li><a href="https://chevrakadisha.org.br/localize">Sao Paulo Chevra Kadisha burial search</a>: Youssef Soued and Linda Soued at Butanta, with their parents’ names</li>
+    <li><a href="https://www.freebmd.org.uk/">England and Wales marriage index</a>: Abraham Labaton and Bahie Shalom, Prestwich, first quarter of 1920</li>
+    <li>Jonah Kazam: his sisters, his father’s parents and siblings, Khedoori and Daisy, Ezra’s siblings, and Bonnie’s parents</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fa=(i,t)=>['farhi.org record','https://www.farhi.org/genealogy/getperson.php?personID='+i+'&tree='+(t||'Roffe')];
+const SEC=['Kidpik filing, 2022','https://www.sec.gov/Archives/edgar/data/1055163/000149315222014261/formsc13d.htm'],MAR=['New York marriage index','https://www.ancestry.com/search/categories/bmd_marriage/?name=_Dabah'],OB=['Long Island Press obituary','https://longislandpress.com/stanley-oscar-silverstein-91'],JG=['JewishGen','https://www.jewishgen.org/Rabbinic/journal/labaton.htm'],VIN=['VINnews notice, 2020','https://vinnews.com/2020/07/21/r-elias-kazam-%D7%96%D7%9C/'],DOX=['Doximity','https://www.doximity.com/pub/jonathan-kazam-md'],AF=['AncientFaces','https://www.ancientfaces.com/person/khedoori-kazan-birth-1905-death-1971/11104821'],DI=['Ancestry death index','https://www.ancestry.com/search/categories/bmd_death/?name=_kazam'],BW=['Businessweek, 1992','https://www.bloomberg.com/news/articles/1992-08-23/is-this-any-way-to-run-the-family-business'],WK=['Wikipedia','https://en.wikipedia.org/wiki/Stanley_Silverstein'],ORG=['Two River profile','https://theorg.com/org/two-river/org-chart/joshua-kazam'],OC=['Practice page','https://www.ocli.net/providers/ezra-s-kazam-md/'],SL=['Star-Ledger obituary, 2010','https://obits.nj.com/us/obituaries/starledger/name/rosalind-berman-obituary?id=24807517'],DM=['Dignity Memorial','https://www.dignitymemorial.com/obituaries/livingston-nj/bonnie-kazam-8954918'],GJ=['Geni','https://www.geni.com/people/Jacob-B-Altshuler/6000000096391585009'],KA=['Wikipedia','https://en.wikipedia.org/wiki/Kenneth_Z._Altshuler'],EJ=['Encyclopaedia Judaica','https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dayyan'],MO=['Moment magazine','https://momentmag.com/king-davids-genes-2/'],DW=['Alberto Diwan’s Labaton history','https://www.farhi.org/Documents/our-fantastic-journey-alberto_diwan.html'],BR=['Brill encyclopedia','https://referenceworks.brillonline.com/browse/encyclopedia-of-jews-in-the-islamic-world/alpha/l'],NM=['New Montefiore Cemetery interment search','https://newmontefiorecemetery.org/search'],CK=['Sao Paulo Chevra Kadisha burial search','https://chevrakadisha.org.br/localize'],CD=['CDEC Digital Library, Milan','https://digital-library.cdec.it/cdec-opac/person/detail/person-CDEC201-5265/djemal-joseph'],PI=['Philadelphia Inquirer','https://www.inquirer.com/philly/obituaries/20120320_Mike_Silverstein___Shoe-company_founder.html'];
+// id, name, sex, father, mother, family, extras
+const base={},A=(id,n,s,f,m,k,x={})=>base[id]={id,n,s,f:f||'',m:m||'',k,sp:[],st:'record',src:[],...x};
+const T={st:'told'},ALE='Aleppo, Syria';
+A('ruby','Ruby Kazam','f','josh','joia','kazam',T);A('jonah','Jonah Kazam','m','josh','joia','kazam',T);A('juliet','Juliet Kazam','f','josh','joia','kazam',T);A('kiki','Kiki Kazam','f','josh','joia','kazam',T);
+A('josh','Josh Kazam','m','ezrak','bonnie','kazam',{aka:'Joshua Avrom Kazam',sp:['joia'],note:'Co-founder of Two River and of Kite Pharma. Studied economics at Wharton.',src:[MAR,SEC,ORG,SL]});
+A('abbie','Abbie Kazam','f','ezrak','bonnie','kazam',{st:'told',aka:'Abigail',src:[SL]});A('noah','Noah Kazam','m','ezrak','bonnie','kazam',{st:'told',src:[SL]});
+A('ezrak','Ezra Kazam','m','khedoori','daisy','kazam',{st:'told',aka:'Ezra Samir Kazam',sp:['bonnie'],note:'Ophthalmologist in Morristown, New Jersey. Trained at SUNY Downstate and Montefiore.',src:[OC,SL]});
+A('bonnie','Bonnie Brenman Kazam','f','morrisb','rosalind','brenman',{b:'2 Jan 1949',d:'8 Dec 2019',note:'Dermatologist in Morristown, New Jersey. Trained at SUNY Downstate.',src:[DM,SL]});
+A('robertb','Robert Brenman','m','morrisb','rosalind','brenman',{sp:['linak'],note:'A doctor, like his sister.',src:[SL]});A('linak','Lina Kho','f','','','other',{src:[SL]});A('susanl','Susan Landes','f','morrisb','rosalind','brenman',{src:[SL]});
+A('morrisb','Morris Brenman','m','','','brenman',{note:'Taught French in Newark high schools. He and Rosalind were married for 33 years and took their students on trips to Europe.',src:[SL]});
+A('rosalind','Rosalind “Kiki” Altshuler','f','jacoba','altie','brenman',{aka:'Rosalind Brenman, later Berman',d:'2010',note:'Known as Kiki, like Jonah’s sister. Grew up in Paterson, finished New Jersey College for Women at 20, and taught high school French in Millburn. After Morris died she married Oscar Berman.',src:[SL]});
+A('helenl','Helen “Patsy” Levine','f','jacoba','altie','brenman',{src:[SL,GJ]});A('sylviak','Sylvia “Tippie” Krugman','f','jacoba','altie','brenman',{src:[SL,GJ]});A('harolda','Harold Altshuler','m','jacoba','altie','brenman',{b:'10 Nov 1921',bp:'Paterson, New Jersey',d:'Dec 2009',src:[SL,GJ]});
+A('kennetha','Kenneth Z. Altshuler','m','jacoba','altie','brenman',{b:'11 Apr 1929',bp:'Paterson, New Jersey',d:'6 Jan 2021',dp:'Dallas, Texas',note:'Psychiatrist. Ran the psychiatry department at UT Southwestern in Dallas for 23 years.',src:[KA,SL]});A('lori','Lori Altshuler','f','kennetha','','brenman',{b:'23 Aug 1957',d:'5 Nov 2015',note:'Professor of psychiatry at UCLA.',src:[KA]});A('dara','Dara Altshuler','f','kennetha','','brenman',{src:[KA]});A('stevena','Steven Altshuler','m','kennetha','','brenman',{src:[KA]});
+A('jacoba','Jacob Benjamin Altshuler','m','','','brenman',{b:'6 Jun 1887',bp:'Russian Empire',d:'Feb 1970',dp:'Paterson, New Jersey',sp:['altie'],note:'Came from Russia and raised five children in Paterson.',src:[GJ,SL]});A('altie','Rachel Leah “Altie” Friedman','f','','','brenman',{aka:'Altie Altshuler',src:[GJ,SL]});
+A('khedoori','Khedoori Kazam','m','','','kazam',{aka:'Kadurie, Khedouri or Kheduri Khazzam',d:'Oct 1971',dp:'New York',sp:['daisy'],note:'Jonah confirmed the death in New York in October 1971. That month, that year and New York are all that is established, so no birth date is recorded for him here. Two same-name records offer exact dates, and neither is proved to be him: the US death index has a Khedoori Kazam born 5 March 1905 and died in October 1971, and New Montefiore Cemetery in West Babylon has one aged 66 who died on 3 October 1971, buried in the Iraq American Society section. The two agree with each other, which is why they are shown here as candidates, but neither names a parent, a wife or a child, and a matching name, age and month is not the same as the same man. The burial society is a clue to where the family came from, not proof of it. A Find a Grave entry covers the same burial and adds nothing. In the same block and section of that Iraqi society plot lie Nassim, Rashel and Saida Khazzam, which shows the two spellings buried together but proves no kinship: a society plot holds many unrelated families. farhi.org has 83 people named Khazzam and not one Khedoori among them, so no parents can be offered for him from there. Jonah’s father tentatively recalls a brother Eliyahu who drowned in the Tigris in Baghdad in the 1950s; he is not sure, and nothing has been found to confirm it. farhi.org does have an Eliahou Khazzam who also used the name Kazam, but he was born in 1919 and died before 2006, so he is a different man and his parents are not entered here. A grandson, Jonathan Khedoori Kazam, carries his name.',src:[NM,AF,DI]});
+A('daisy','Daisy Kazam','f','','','other',{st:'told',d:'6 Jan 2020',note:'Khedoori’s wife, named by Jonah. The same cemetery has a Daisy Kazam who died on 6 January 2020 aged 99, in a different section and society, in the grave beside its Elias Kazam. A mother beside her son would fit, but the index states no relationship and nothing shows either of them is this family. Her maiden name is still missing.',src:[NM]});
+A('elias','Elias Kazam','m','khedoori','daisy','kazam',{d:'15 Jul 2020',sp:['fereshta'],note:'His mourning notice names a brother Ezra Kazam and a sister Elenor, and a public listing groups him with Ezra, Bonnie and Abigail. The cemetery has an Elias Kazam who died on 15 July 2020, aged 77, beside its Daisy Kazam. The date matches the mourning notice, but the index names no relatives.',src:[VIN,NM]});
+A('fereshta','Fereshta Kazam','f','','','other',{src:[VIN]});
+A('elenor','Elenor Cherbany','f','khedoori','daisy','kazam',{note:'Named as Elias Kazam’s sister in his mourning notice.',src:[VIN]});
+A('jacobk','Jacob Kazam','m','elias','fereshta','kazam',{src:[VIN]});A('jonathank','Jonathan Khedoori Kazam','m','elias','fereshta','kazam',{note:'Spelled Jonathon in the notice. The middle name ties this branch to Khedoori.',src:[VIN,DOX]});A('tobak','Toba Kazam','f','elias','fereshta','kazam',{src:[VIN]});
+A('eva','Eva Yagoda','f','ezrad','renee','dabah',{aka:'Evie, Eve Jasmine Dabah',sp:['jason'],src:[fa('I1942'),MAR,SEC]});
+A('joia','Joia Dabah Kazam','f','ezrad','renee','dabah',{sp:['josh'],note:'farhi.org lists her without a husband. The marriage index and her father’s company filings supply the link to Josh.',src:[fa('I1943'),MAR,SEC]});
+A('moshed','Moshe Dabah','m','ezrad','renee','dabah',{note:'Was chief operating officer of Kidpik, his father’s children’s clothing company.',src:[fa('I1944'),SEC]});
+A('chana','Chana Rapaport','f','ezrad','renee','dabah',{src:[fa('I1945'),SEC]});A('yaacov','Yaacov Dabah','m','ezrad','renee','dabah',{src:[fa('I1946'),SEC]});
+A('jason','Jason Yagoda','m','','','other',{src:[MAR]});A('mordy','Mordechai Yagoda','m','jason','eva','other',{src:[fa('I1948')]});
+A('ezrad','Ezra Dabah','m','moshehaim','ivette','dabah',{sp:['renee'],note:'Former chief executive of The Children’s Place, then head of Kidpik and of Nina Footwear.',src:[fa('I1935'),SEC,OB]});
+A('renee','Renee Silverstein Dabah','f','stanley','raine','silver',{aka:'Reina',note:'Ran the handbag and jewelry collection at Nina, her parents’ company.',src:[fa('I1965'),OB]});
+A('haimd','Haim Dabah','m','moshehaim','ivette','dabah',{sp:['barbara'],note:'The oldest of the four. Turned his father’s wholesale firm into the jeans maker Gitano.',src:[fa('I1934'),BW]});A('barbara','Barbara Haddad','f','','','other',{src:[fa('I1963')]});
+for(const[i,n,r]of[['morrisj','Morris J. Dabah','I1938'],['mac','Mac Dabah','I1939'],['michaeld','Michael Dabah','I1940'],['stephen','Stephen Dabah','I1941']])A(i,n,'m','haimd','barbara','dabah',{src:[fa(r)]});
+A('isaacd','Isaac Dabah','m','moshehaim','ivette','dabah',{sp:['yvette'],src:[fa('I1936')]});A('yvette','Yvette Kahafif Dabah','f','','','other',{aka:'Ivette',src:[fa('I1966')]});A('gloria','Gloria Dabah','f','isaacd','yvette','dabah',{src:[fa('I1949')]});A('mariel','Mariel Dabah','f','isaacd','yvette','dabah',{src:[fa('I1950')]});
+A('gila','Gila Goodman','f','moshehaim','ivette','dabah',{aka:'Gila Dabah',src:[fa('I1937')]});A('naomi','Naomi Dweck','f','','gila','other',{src:[fa('I1952')]});A('maurice','Maurice Dweck','m','','gila','other',{src:[fa('I1953')]});
+A('moshehaim','Moshe Haim Dabah','m','haimr','gilsom','dabah',{note:'Jonah remembers his great-grandfather having seven siblings, and farhi.org lists exactly eight children for Gilsom and Haim Rahamim. The count fits. The site makes no claim about Jonah: it records a Moshe Haim Dabah, and the match to Jonah’s great-grandfather comes from the family, not from any document. Every relationship above him is marked Proposed for that reason.',b:'24 Jun 1924',bp:ALE,sp:['ivette'],note:'Youngest of eight. Ran the wholesale firm that became Gitano. Born exactly six months before Stanley Silverstein, the other great-grandfather on this side.',src:[fa('I8355'),BW]});
+A('ivette','Ivette Marcos','f','ezram','rachelm','other',{note:'Jonah remembers Yvette having seven siblings, among them Marcel, Linda, Isaac and Edward. farhi.org records her as the only child of Ezra Marcos and Rachel Missri, and a search of its whole Roffe tree for the Marcos surname turns up nobody who fits. Her brothers and sisters are missing from the record, not from the family.',src:[fa('I1955')]});A('ezram','Ezra Marcos','m','','','other',{sp:['rachelm'],src:[fa('I3570')]});A('rachelm','Rachel Missri','f','','','other',{src:[fa('I3571')]});
+A('haimr','Haim Rahamim Dabah','m','isaacm','estherm','dabah',{b:'1880',bp:ALE,d:'1966',dp:'Israel',sp:['gilsom'],note:'His younger children were born in New York (1918), Panama City (1921) and Aleppo again (1924).',src:[fa('I8344')]});
+A('gilsom','Gilsom Labaton','f','solomonl','sarahs','labaton',{note:'farhi.org lists her as the mother of a Moshe Haim Dabah. If that Moshe Haim is Jonah’s great-grandfather, she would be a proposed great-great-grandmother, and everything older here follows from it. The identity is unproved, and so is her being Solomon Eliezer’s daughter, which only farhi.org says. Its card cites a GEDCOM file submitted by Sarina Roffe in 2023 and Ancestry member-submitted trees, with no primary record shown. The same card dates her marriage to 1954, which is the year she died and 49 years after her first child, so read it as a compilation, not a record.',b:'1886',bp:ALE,d:'1954',dp:'New York',src:[fa('I8345')]});
+A('isaacm','Isaac Manobla Dabah','m','','','dabah',{sp:['estherm'],src:[fa('I8350')]});A('estherm','Esther Seti Manobla Dabah','f','','','dabah',{src:[fa('I8351')]});
+const H=(i,n,s,b,x)=>A(i,n,s,'haimr','gilsom','dabah',{b,...x});
+H('olga','Olga Dabah','f','1905',{bp:ALE,sp:['isaaco'],src:[fa('I324')]});A('isaaco','Isaac Dabah','m','','','other',{src:[fa('I1956')]});
+H('isaac7','Isaac Dabah','m','1907',{dp:'Israel',sp:['vicky'],src:[fa('I320')]});A('vicky','Vicky Dabah','f','','','other',{src:[fa('I1954')]});
+H('sol','Solomon Dabah','m','1909',{bp:ALE,d:'5 Dec 1992',dp:'New York',sp:['sarahd'],src:[fa('I321')]});A('sarahd','Sarah Dabah','f','','','other',{b:'1912',src:[fa('I1957')]});
+A('victor','Victor Dabah','m','sol','sarahd','dabah',{sp:['raquel'],src:[fa('I3769')]});A('raquel','Raquel Bassan','f','','','other',{src:[fa('I3770')]});A('joyce','Joyce Dabah','f','victor','raquel','dabah',{sp:['silverman'],src:[fa('I3771')]});A('silverman','Michael Silverman','m','','','other',{src:[fa('I3772')]});
+H('adel','Adel Dabah','f','1910',{bp:ALE,sp:['amram'],src:[fa('I317')]});A('amram','Amram Lalo','m','','','other',{src:[fa('I1958')]});
+H('albert','Albert Haim Dabah','m','1915',{bp:ALE,d:'17 Aug 1963',dp:'New York',sp:['selma'],src:[fa('I7677')]});A('selma','Selma Azrak','f','','','other',{b:'1925',src:[fa('I7678')]});
+A('reneed','Renee Dabah Cohen','f','albert','selma','dabah',{sp:['acohen'],src:[fa('I7672')]});A('acohen','Albert Cohen','m','','','other',{b:'25 Feb 1939',d:'2021',src:[fa('I7671')]});A('jennifer','Jennifer Cohen','f','acohen','reneed','other',{sp:['dcohen'],src:[fa('I7670')]});A('dcohen','Daniel M. Cohen','m','','','other',{src:[fa('I7661')]});
+A('diana','Diana Dabah Azrak','f','albert','selma','dabah',{sp:['marvin'],src:[fa('I8348')]});A('marvin','Marvin Azrak','m','','','other',{b:'2 Oct 1950',d:'20 Jan 2008',src:[fa('I8349')]});
+H('josef','Josef Dabah','m','1918',{bp:'New York',sp:['stella'],src:[fa('I322')]});A('stella','Stella Dabah','f','','','other',{src:[fa('I1960')]});
+H('sion','Sion Haim Dabah','m','21 Apr 1921',{bp:'Panama City, Panama',sp:['ruthb'],src:[fa('I8353')]});A('ruthb','Ruth Bassan','f','','','other',{src:[fa('I8354')]});
+A('solomonl','Solomon Eliezer Labaton','m','eliezer','','labaton',{bp:ALE,d:'1930',dp:'Rosario, Argentina',sp:['sarahs'],note:'Moved from Aleppo to Argentina. His son Marcos and daughter Bolisa also died there.',src:[fa('I8352'),JG]});A('sarahs','Sarah Shayo','f','','','other',{bp:ALE,d:'1932',dp:'Rosario, Argentina',src:[fa('I8557')]});
+const L=(i,n,s,x)=>A(i,n,s,'solomonl','sarahs','labaton',x);
+L('marcos','Marcos Labaton','m',{b:'1878',bp:ALE,d:'20 Jan 1956',dp:'Rosario, Argentina',src:[fa('I1223')]});L('saul','Saul Labaton','m',{src:[fa('I1222')]});L('bolisa','Bolisa Labaton','f',{bp:ALE,d:'Sep 1963',dp:'Buenos Aires, Argentina',src:[fa('I1224')]});L('latife','Latife Labaton','f',{src:[fa('I1810')]});
+A('eliezer','Rabbi Eliezer Labaton','m','haimm','morhava','labaton',{d:'1855 or 1885',w:'died 1855 or 1885',note:'farhi.org gives 1855 in one tree and 1885 in another.',src:[fa('I307'),JG]});A('meir','Meir Labaton','m','eliezer','','labaton',{src:[fa('I1221'),JG]});
+A('haimm','Rabbi Haim Mordecai Labaton','m','helfon','lunaw','labaton',{b:'1780',bp:ALE,d:'29 May 1869',dp:ALE,sp:['morhava','rachelh'],note:'Chief rabbi of Aleppo and head of its rabbinical court, after years as deputy to Chief Rabbi Abraham Antebi. Lived off the soap trade, wrote Nochach Hashulchan, and gave a third of his income to charity.',src:[fa('I305'),JG,BR,DW]});
+A('morhava','Morhava','f','','','other',{d:'1850',src:[fa('I1332'),JG,DW]});A('rachelh','Rachel Harari','f','','','other',{src:[fa('I2007')]});
+A('helphon','Rabbi Helphon Labaton','m','haimm','morhava','labaton',{d:'1824 or 1847',w:'died 1824 or 1847',note:'Died before his father, who raised his children. JewishGen says 1824 and another farhi.org tree says 1847.',src:[fa('I303'),JG]});A('josephl','Rabbi Joseph Labaton','m','haimm','morhava','labaton',{d:'1899',src:[fa('I308'),JG]});A('lunad','Luna Labaton','f','haimm','rachelh','labaton',{sp:['suede'],src:[fa('I1330'),JG]});A('suede','Rabbi Ezra Suede','m','','','other',{d:'1884',src:[fa('I1331'),JG]});
+A('helfon','Rabbi Helfon Labaton','m','mordecai','dayanw','labaton',{b:'About 1750',bp:ALE,sp:['lunaw'],src:[fa('I325'),JG]});A('lunaw','Luna','f','','','other',{note:'Lost fourteen children young, according to the JewishGen account.',src:[JG]});
+A('mordecai','Mordecai Labaton','m','avraham','','labaton',{st:'likely',d:'1789',dp:ALE,gap:'about 200 years missing',note:'Named as Helfon’s father in one farhi.org tree. The site’s other Labaton tree leaves the name blank.',src:[fa('I3250')]});
+A('dayanw','Daughter of Ovadia Dayan','f','ovadia','','dayan',{st:'likely',note:'Her first name is not recorded. farhi.org lists her as Mordecai Labaton’s wife.',src:[fa('I3251')]});A('ezrady','Ezra Dayan','m','ovadia','','dayan',{st:'likely',src:[fa('I3253')]});
+A('ovadia','Ovadia Dayan','m','mordecaid','','dayan',{st:'likely',gap:'about 5 generations missing',note:'The earliest ancestor with a recorded place in the tree. He belonged to Aleppo’s Dayan family, but no source found says who his parents were.',src:[fa('I3252')]});
+A('avraham','Rabbi Avraham Labaton','m','','','labaton',{st:'claim',w:'in Aleppo, 1525',note:'The first Labaton on record, named as a rabbi of Aleppo in a legal opinion from 1525. He may have come from Spain after the expulsion of 1492. Nothing proves he is an ancestor.',src:[JG,DW]});
+A('mordecaid','Mordecai Dayyan','m','mosesd','','dayan',{st:'claim',b:'1541',note:'Sat on Aleppo’s rabbinical court under Samuel Laniado. A real member of the Dayan family, but Ovadia’s link to him is assumed from the surname.',src:[EJ]});
+A('mosesd','Moses ben Saadiah Dayyan','m','solomonaz','','dayan',{st:'claim',w:'1500s',gap:'about 200 years missing',note:'The first person known to use the family name.',src:[EJ]});
+A('solomonaz','Solomon ben Azariah','m','josiah','','dayan',{st:'claim',w:'about 1300',gap:'about 350 years missing',note:'Settled in Aleppo, where his family held the title of nasi, reserved for the House of David.',src:[EJ,MO]});
+A('josiah','Josiah Hasan ben Zakkai','m','kingdavid','','dayan',{st:'claim',w:'900s',gap:'tradition only, about 1,900 years',note:'Brother of David ben Zakkai, leader of the Jews of Babylonia from 917 to 940. The encyclopedia traces the Dayan family to his house.',src:[EJ]});
+A('kingdavid','King David','m','','','dayan',{st:'claim',w:'about 1000 BC',note:'The Dayans of Aleppo claimed him as their ancestor. Rabbi Moshe Dayan printed 85 generations of names in his book Yashir Moshe in 1879. The Encyclopaedia Judaica calls it a claim, not a fact.',src:[EJ,MO]});
+A('stanley','Stanley Oscar Silverstein','m','max','sonia','silver',{b:'24 Dec 1924',bp:'Vilna (now Vilnius, Lithuania)',d:'20 Oct 2016',dp:'Manhasset, New York',sp:['raine'],note:'Grew up in Havana, served in the US Army in the Second World War, and founded Nina Footwear with his brother Mike in 1953, naming it after his daughter. Helped create the Silverstein Hebrew Academy in Great Neck.',src:[OB,WK]});
+A('raine','Raine Silverstein','f','','','other',{aka:'Reina',src:[OB,SEC]});A('max','Max Silverstein','m','','','silver',{st:'likely',sp:['sonia'],note:'The Long Island Press obituary of Stanley Silverstein, January 2017, says Stanley was born in Vilna, moved to Havana with his parents Max and Sonia, and that his father ran a shoe factory in Cuba. That account is well sourced for the Silverstein family of Nina Footwear. That this is Jonah’s line rests on the family naming Stanley as Raine’s husband, not on the obituary.',src:[OB]});A('sonia','Sonia Silverstein','f','','','other',{st:'likely',note:'Named in the same obituary as Stanley’s mother. Not independently tied to Jonah’s line.',src:[OB]});
+A('mike','Mike Silverstein','m','max','sonia','silver',{aka:'Murray',b:'9 Apr 1926',bp:'Vilna (now Vilnius, Lithuania)',d:'12 Mar 2012',dp:'New York',note:'Co-founded Nina Footwear and ran sales.',src:[PI,OB]});A('larrys','Larry Silverstein','m','max','sonia','silver',{note:'The third brother, who joined Nina after it was incorporated in 1955.',src:[['Boston Globe','https://www.bostonglobe.com/metro/obituaries/2012/03/19/mike-silverstein-cofounded-nina-footwear/EnfTyuAYGrBgrvtzEEQkIP/story.html']]});
+A('nina','Nina Miner','f','stanley','raine','silver',{note:'The oldest daughter, and the Nina of Nina shoes. Chief creative officer of the company.',src:[OB,WK]});A('flori','Flori Silverstein','f','stanley','raine','silver',{note:'A creative director at Nina.',src:[OB]});A('ami','Ami Reines','f','stanley','raine','silver',{src:[OB]});
+
+A('h103010','Yomtob Shalom','m','','','other',{b:'1846',d:'16 Oct 1921',sp:['h130556'],src:[fa('I103010','Farhi')],st:'record'});
+A('h1059','Raquel, “Lina“ Chehaibar','','','','other',{sp:['h1060'],src:[fa('I1059','Farhi')],st:'record'});
+A('h1060','Doubi Ajami','','h2108','h2109','labaton',{sp:['h1059'],src:[fa('I1060','Farhi')],st:'record'});
+A('h114120','Isaac Khafif','m','h2098','h2102','labaton',{src:[fa('I114120','Farhi')],st:'record'});
+A('h114121','Menahem Khafif','m','','','other',{sp:['h114122'],src:[fa('I114121','Farhi')],st:'record'});
+A('h114122','Mazal Adés','f','','','other',{src:[fa('I114122','Farhi')],st:'record'});
+A('h115434','Rosette Choueke','','r4076','h132710','labaton',{sp:['h115519'],src:[fa('I115434','Farhi')],st:'record'});
+A('h115462','Faride Choueke','','r4076','h132710','labaton',{sp:['h115518'],src:[fa('I115462','Farhi')],st:'record'});
+A('h115516','Joseph Djemal','','h115462','h115518','labaton',{src:[fa('I115516','Farhi')],st:'record'});
+A('h115517','Leila Djemal','','h115462','h115518','labaton',{src:[fa('I115517','Farhi')],st:'record'});
+A('h115518','Isaac Djemal','','','','other',{b:'May 1912',d:'Jul 1986',sp:['h115462'],src:[fa('I115518','Farhi')],st:'record'});
+A('h115519','Nessim Orfali','','','','other',{d:'1997',sp:['h115434'],src:[fa('I115519','Farhi')],st:'record'});
+A('h130556','Renée Dwek','f','','','other',{b:'1864',d:'4 Jan 1941',src:[fa('I130556','Farhi')],st:'record'});
+A('h132710','Alice Kobbani','','','','other',{b:'1918',d:'26 May 1979',sp:['r4076'],src:[fa('I132710','Farhi')],st:'record'});
+A('h132711','Jacob Djemal','','h115462','h115518','labaton',{src:[fa('I132711','Farhi')],st:'record'});
+A('h132712','Alicia Djemal','','h115462','h115518','labaton',{src:[fa('I132712','Farhi')],st:'record'});
+A('h132713','Ezra Choueke','m','r4074','r4075','labaton',{b:'Bef 1900',d:'Bef 1978',src:[fa('I132713','Farhi')],st:'record'});
+A('h132714','Choueke','','r4074','r4075','labaton',{src:[fa('I132714','Farhi')],st:'record'});
+A('h132715','Salha Choueke','','r4074','r4075','labaton',{sp:['h132720'],src:[fa('I132715','Farhi')],st:'record'});
+A('h132716','Zarife Choueke','','r4074','r4075','labaton',{sp:['h132721'],src:[fa('I132716','Farhi')],st:'record'});
+A('h132717','Nazli Choueke','','r4074','r4075','labaton',{d:'28 Oct 1994',sp:['h132722'],src:[fa('I132717','Farhi')],st:'record'});
+A('h132718','Nazira Choueke','','r4074','r4075','labaton',{sp:['h132719'],src:[fa('I132718','Farhi')],st:'record'});
+A('h132719','Rafoul Lagnado','','','','other',{sp:['h132718'],src:[fa('I132719','Farhi')],st:'record'});
+A('h132720','Youssef Eubenni','','','','other',{sp:['h132715'],src:[fa('I132720','Farhi')],st:'record'});
+A('h132721','Kassab','','','','other',{sp:['h132716'],src:[fa('I132721','Farhi')],st:'record'});
+A('h132722','Pinto','','','','other',{sp:['h132717'],src:[fa('I132722','Farhi')],st:'record'});
+A('h132723','Elie Choueke','','r4076','h132710','labaton',{sp:['h132726'],src:[fa('I132723','Farhi')],st:'record'});
+A('h132724','Henri Choueke','','r4076','h132710','labaton',{sp:['h132728'],src:[fa('I132724','Farhi')],st:'record'});
+A('h132726','Marie, Mira Telio','','','','other',{sp:['h132723'],src:[fa('I132726','Farhi')],st:'record'});
+A('h132728','Sheila, Rachel Telio','','','','other',{sp:['h132724'],src:[fa('I132728','Farhi')],st:'record'});
+A('h145221','Yvette Cohen Khafif','','h2099','h2103','labaton',{sp:['h145225'],src:[fa('I145221','Farhi')],st:'record'});
+A('h145222','Olga, Cohen Khafif','','h2099','h2103','labaton',{sp:['h145234'],src:[fa('I145222','Farhi')],st:'record'});
+A('h145223','Isaac, Cohen Khafif','','h2099','h2103','labaton',{sp:['h145239'],src:[fa('I145223','Farhi')],st:'record'});
+A('h145224','Patricia, Cohen Khafif','','h2099','h2103','labaton',{sp:['h145241'],src:[fa('I145224','Farhi')],st:'record'});
+A('h145225','Jacobo Djamous Saba','','','','other',{sp:['h145221'],src:[fa('I145225','Farhi')],st:'record'});
+A('h145234','Jose Sasson','','','','other',{sp:['h145222'],src:[fa('I145234','Farhi')],st:'record'});
+A('h145239','Luciana Fishman','','','','other',{sp:['h145223'],src:[fa('I145239','Farhi')],st:'record'});
+A('h145241','David Kattan','','','','other',{sp:['h145224'],src:[fa('I145241','Farhi')],st:'record'});
+A('h159087','Helene Btesh','f','','','other',{b:'1913',src:[fa('I159087','Farhi')],st:'record'});
+A('h159436','Isaac Labaton','','r302','r1602','labaton',{b:'1876',src:[fa('I159436','Farhi')],st:'record'});
+A('h159438','Abraham Labaton','','r302','r1602','labaton',{b:'1885',src:[fa('I159438','Farhi')],st:'record'});
+A('h159474','Selim Choueka','','','','other',{d:'8 May 1998',sp:['r1286'],src:[fa('I159474','Farhi')],st:'record'});
+A('h159476','Denise Choueka','','r1286','h159474','labaton',{src:[fa('I159476','Farhi')],st:'record'});
+A('h159477','Yvette, Victoria Choueka','','r1286','h159474','labaton',{src:[fa('I159477','Farhi')],st:'record'});
+A('h159478','Ezra Choueka','','r1286','h159474','labaton',{src:[fa('I159478','Farhi')],st:'record'});
+A('h159480','Joseph Rahmin Abadi','','','','other',{sp:['r1288'],src:[fa('I159480','Farhi')],st:'record'});
+A('h159482','Gabriel Abadi','','','','other',{sp:['r1289'],src:[fa('I159482','Farhi')],st:'record'});
+A('h159483','Ezra, Nissim, Eddie Nahmad','','','','other',{b:'Abt 1914',d:'8 Apr 1969',sp:['r1290'],src:[fa('I159483','Farhi')],st:'record'});
+A('h159492','Edouardo Aronovich','','','','other',{sp:['r1307'],src:[fa('I159492','Farhi')],st:'record'});
+A('h159493','Marcos Chaufan','','','','other',{sp:['h159495'],src:[fa('I159493','Farhi')],st:'record'});
+A('h159495','Gladys Antebi','','r1350','r2008','labaton',{sp:['h159493'],src:[fa('I159495','Farhi')],st:'record'});
+A('h159520','Maurice Nahmad','','r1290','h159483','labaton',{src:[fa('I159520','Farhi')],st:'record'});
+A('h159521','Lewis Nahmad','','r1290','h159483','labaton',{src:[fa('I159521','Farhi')],st:'record'});
+A('h160672','Roberto Dayan','','h170677','h170678','labaton',{sp:['h52929'],src:[fa('I160672','Farhi')],st:'record'});
+A('h170627','Bella Betesh','','h2071','h170629','labaton',{sp:['h2107'],src:[fa('I170627','Farhi')],st:'record'});
+A('h170629','Nazira Levy','','','','other',{sp:['h2071'],src:[fa('I170629','Farhi')],st:'record'});
+A('h170677','Selim Dayan','','h1993','h2104','labaton',{sp:['h170678'],src:[fa('I170677','Farhi')],st:'record'});
+A('h170678','Rita Soued','','','','other',{b:'1952',d:'5 May 2015',sp:['h170677'],src:[fa('I170678','Farhi')],st:'record'});
+A('h170679','David Dayan','','h170677','h170678','labaton',{src:[fa('I170679','Farhi')],st:'record'});
+A('h170680','Eby Dayan','','h170677','h170678','labaton',{sp:['h81173'],src:[fa('I170680','Farhi')],st:'record'});
+A('h170681','Dalia Dayan','','h170677','h170678','labaton',{src:[fa('I170681','Farhi')],st:'record'});
+A('h17711','Edmond Safra','','','','other',{sp:['h9854'],src:[fa('I17711','Farhi')],st:'record'});
+A('h18597','Susan Landes','','r1384','r1385','labaton',{src:[fa('I18597','Farhi')],st:'record'});
+A('h18606','Claire Landes','','r1384','r1385','labaton',{src:[fa('I18606','Farhi')],st:'record'});
+A('h18652','Rebecca Labaton','','marcos','r1808','labaton',{src:[fa('I18652','Farhi')],st:'record'});
+A('h191218','Marcio Turnowski','','','','other',{sp:['h19382'],src:[fa('I191218','Farhi')],st:'record'});
+A('h191223','Vivian Sassoun','','','','other',{sp:['h19383'],src:[fa('I191223','Farhi')],st:'record'});
+A('h191721','Erika Ades','','','','other',{sp:['h2047'],src:[fa('I191721','Farhi')],st:'record'});
+A('h19379','Lilianne, Lily Somekh','','','','other',{sp:['h19381'],src:[fa('I19379','Farhi')],st:'record'});
+A('h19381','Albert Choueke','','r4076','h132710','labaton',{sp:['h19379'],src:[fa('I19381','Farhi')],st:'record'});
+A('h19382','Aline Choueke','','h19381','h19379','labaton',{sp:['h191218'],src:[fa('I19382','Farhi')],st:'record'});
+A('h19383','Jack, Jacky Choueke','','h19381','h19379','labaton',{sp:['h191223'],src:[fa('I19383','Farhi')],st:'record'});
+A('h197913','Edgard Khafif','','h2098','h2102','labaton',{sp:['h203451'],src:[fa('I197913','Farhi')],st:'record'});
+A('h197914','Elana Khafif','','h2098','h2102','labaton',{sp:['h203295'],src:[fa('I197914','Farhi')],st:'record'});
+A('h1981','Youssef Soued','m','h1983','h1995','labaton',{b:'1915',d:'13 Oct 1999',sp:['h9851'],src:[fa('I1981','Farhi')],st:'record'});
+A('h1983','Moshe, Moussa Soued','m','lunad','suede','labaton',{sp:['h1995'],src:[fa('I1983','Farhi')],st:'record'});
+A('h1984','Ezra Soued','m','h1983','h1995','labaton',{sp:['h1985'],src:[fa('I1984','Farhi')],st:'record'});
+A('h1985','Salha “Emilie“ Naftali','','','','other',{sp:['h1984'],src:[fa('I1985','Farhi')],st:'record'});
+A('h198589','Madison Headrick','','','','other',{sp:['h9855'],src:[fa('I198589','Farhi')],st:'record'});
+A('h1986','Danielle Soued','','h1984','h1985','labaton',{sp:['h1987'],src:[fa('I1986','Farhi')],st:'record'});
+A('h1987','Philippe Lahmani','','','','other',{sp:['h1986'],src:[fa('I1987','Farhi')],st:'record'});
+A('h1992','Yvette Soued','f','h1983','h1995','labaton',{d:'1996',sp:['h2096'],src:[fa('I1992','Farhi')],st:'record'});
+A('h1993','Adèle Soued','','h1983','h1995','labaton',{sp:['h2104'],src:[fa('I1993','Farhi')],st:'record'});
+A('h1994','Siahou Soued','','h1983','h1995','labaton',{src:[fa('I1994','Farhi')],st:'record'});
+A('h1995','Rena Chammah','','','','other',{sp:['h1983'],src:[fa('I1995','Farhi')],st:'record'});
+A('h1999','Mordehai, Nissim Soued','','lunad','suede','labaton',{src:[fa('I1999','Farhi')],st:'record'});
+A('h2029','Soued','','h1983','h1995','labaton',{src:[fa('I2029','Farhi')],st:'record'});
+A('h2030','Colette Soued','','h1981','h9851','labaton',{sp:['h2037'],src:[fa('I2030','Farhi')],st:'record'});
+A('h2031','Arlette Soued','','h1981','h9851','labaton',{sp:['h2038'],src:[fa('I2031','Farhi')],st:'record'});
+A('h2032','Moise Soued','','h1981','h9851','labaton',{src:[fa('I2032','Farhi')],st:'record'});
+A('h203295','Chammah','','','','other',{sp:['h197914'],src:[fa('I203295','Farhi')],st:'record'});
+A('h2033','Rina Soued','','h1981','h9851','labaton',{sp:['h9862'],src:[fa('I2033','Farhi')],st:'record'});
+A('h2034','Rita Soued','','h1981','h9851','labaton',{sp:['h2036'],src:[fa('I2034','Farhi')],st:'record'});
+A('h203451','Rachel Brakha','','','','other',{sp:['h197913'],src:[fa('I203451','Farhi')],st:'record'});
+A('h2035','Yasha Soued','','h1981','h9851','labaton',{sp:['h9870'],src:[fa('I2035','Farhi')],st:'record'});
+A('h2036','Haim, Victor Shayo','','','','other',{sp:['h2034'],src:[fa('I2036','Farhi')],st:'record'});
+A('h2037','David Nahmad','','','','other',{sp:['h2030'],src:[fa('I2037','Farhi')],st:'record'});
+A('h2038','Nissim, “Nime“ Jamouss','','','','other',{sp:['h2031'],src:[fa('I2038','Farhi')],st:'record'});
+A('h2040','Edna, Latifa Soued','f','h1984','h1985','labaton',{d:'21 Nov 2011',sp:['h2041'],src:[fa('I2040','Farhi')],st:'record'});
+A('h2041','Hillel Tabbouch','','','','other',{sp:['h2040'],src:[fa('I2041','Farhi')],st:'record'});
+A('h2042','Mimi “Cuki“ Tabbouch','','h2040','h2041','labaton',{src:[fa('I2042','Farhi')],st:'record'});
+A('h2043','Maggie Tabbouch','','h2040','h2041','labaton',{src:[fa('I2043','Farhi')],st:'record'});
+A('h2044','Jacqueline Soued','','h1984','h1985','labaton',{sp:['h2045'],src:[fa('I2044','Farhi')],st:'record'});
+A('h2045','Nessim Romano','','','','other',{sp:['h2044'],src:[fa('I2045','Farhi')],st:'record'});
+A('h2046','Jacques Romano','','h2044','h2045','labaton',{src:[fa('I2046','Farhi')],st:'record'});
+A('h2047','Edgar “Eddie“, Ness Romano','','h2044','h2045','labaton',{sp:['h191721'],src:[fa('I2047','Farhi')],st:'record'});
+A('h2048','Sandra “Sandy“ Romano','','h2044','h2045','labaton',{sp:['h2049'],src:[fa('I2048','Farhi')],st:'record'});
+A('h2049','Saul, Soly Azizo','','','','other',{sp:['h2048'],src:[fa('I2049','Farhi')],st:'record'});
+A('h2054','Evelyne Soued','','h1984','h1985','labaton',{sp:['h2061'],src:[fa('I2054','Farhi')],st:'record'});
+A('h2055','Moise Soued','','h1984','h1985','labaton',{sp:['h2065'],src:[fa('I2055','Farhi')],st:'record'});
+A('h2056','Denise Soued','','h1984','h1985','labaton',{sp:['h2066'],src:[fa('I2056','Farhi')],st:'record'});
+A('h2057','Renée Soued','f','h1984','h1985','labaton',{d:'29 May 2017',sp:['h2073'],src:[fa('I2057','Farhi')],st:'record'});
+A('h2058','Paula Soued','','h1984','h1985','labaton',{sp:['h2079','h2084'],src:[fa('I2058','Farhi')],st:'record'});
+A('h2059','Norma Soued','','h1984','h1985','labaton',{sp:['h2085'],src:[fa('I2059','Farhi')],st:'record'});
+A('h2060','Joyce Soued','','h1984','h1985','labaton',{sp:['h2088'],src:[fa('I2060','Farhi')],st:'record'});
+A('h2061','Isaac Sahar','','','','other',{sp:['h2054'],src:[fa('I2061','Farhi')],st:'record'});
+A('h2062','Sharon Sahar','','h2054','h2061','labaton',{src:[fa('I2062','Farhi')],st:'record'});
+A('h2063','Tali Sahar','','h2054','h2061','labaton',{src:[fa('I2063','Farhi')],st:'record'});
+A('h2064','Alon Sahar','','h2054','h2061','labaton',{src:[fa('I2064','Farhi')],st:'record'});
+A('h2065','Micaela Greenberg','','','','other',{sp:['h2055'],src:[fa('I2065','Farhi')],st:'record'});
+A('h2066','Joseph Betesh','','','','other',{sp:['h2056'],src:[fa('I2066','Farhi')],st:'record'});
+A('h2067','Natalie Betesh','','h2056','h2066','labaton',{sp:['h2068'],src:[fa('I2067','Farhi')],st:'record'});
+A('h2068','Micheal Betesh','','','','other',{sp:['h2067'],src:[fa('I2068','Farhi')],st:'record'});
+A('h2069','Mila “Melanie“ Betesh','','h2056','h2066','labaton',{src:[fa('I2069','Farhi')],st:'record'});
+A('h2071','Sion Betesh','','h2056','h2066','labaton',{sp:['h170629'],src:[fa('I2071','Farhi')],st:'record'});
+A('h2072','Sandra “Sandy“ Betesh','','h2056','h2066','labaton',{src:[fa('I2072','Farhi')],st:'record'});
+A('h2073','Edmond Khafif','','h1992','h2096','labaton',{b:'15 Mar 1933',d:'28 Jan 2023',sp:['h2057'],src:[fa('I2073','Farhi')],st:'record'});
+A('h2074','Yvette Khafif','','h2057','h2073','labaton',{src:[fa('I2074','Farhi')],st:'record'});
+A('h2075','Menahem “Mimi“ Khafif','','h2057','h2073','labaton',{sp:['h8309','h88006'],src:[fa('I2075','Farhi')],st:'record'});
+A('h2076','Isaac “Isy“ Khafif','','h2057','h2073','labaton',{sp:['h2078'],src:[fa('I2076','Farhi')],st:'record'});
+A('h2077','Ezra “Azouri“ Khafif','','h2057','h2073','labaton',{src:[fa('I2077','Farhi')],st:'record'});
+A('h2078','Sylvia Chammah','','','','other',{sp:['h2076'],src:[fa('I2078','Farhi')],st:'record'});
+A('h2079','Albert Katri','','','','other',{sp:['h2058'],src:[fa('I2079','Farhi')],st:'record'});
+A('h2080','Ezra “Azouri“ Katri','','h2058','h2079','labaton',{src:[fa('I2080','Farhi')],st:'record'});
+A('h2081','Milia Katri','','h2058','h2079','labaton',{src:[fa('I2081','Farhi')],st:'record'});
+A('h2082','Stella Katri','','h2058','h2079','labaton',{src:[fa('I2082','Farhi')],st:'record'});
+A('h2084','Jack Sitt','','','','other',{sp:['h2058'],src:[fa('I2084','Farhi')],st:'record'});
+A('h2085','Joseph, Jose Btesh','','','','other',{sp:['h2059'],src:[fa('I2085','Farhi')],st:'record'});
+A('h2086','Eliane Btesh','','h2059','h2085','labaton',{src:[fa('I2086','Farhi')],st:'record'});
+A('h2087','Marcello David Btesh','','h2059','h2085','labaton',{src:[fa('I2087','Farhi')],st:'record'});
+A('h2088','Abe Cohen','','','','other',{sp:['h2060'],src:[fa('I2088','Farhi')],st:'record'});
+A('h2089','Saul Cohen','','h2060','h2088','labaton',{sp:['h2092'],src:[fa('I2089','Farhi')],st:'record'});
+A('h2090','Frieda Cohen','','h2060','h2088','labaton',{src:[fa('I2090','Farhi')],st:'record'});
+A('h2091','Ezra Cohen','','h2060','h2088','labaton',{src:[fa('I2091','Farhi')],st:'record'});
+A('h2092','Sharon Tsur','','','','other',{sp:['h2089'],src:[fa('I2092','Farhi')],st:'record'});
+A('h2094','Elizabeth Lahmani','','h1986','h1987','labaton',{src:[fa('I2094','Farhi')],st:'record'});
+A('h2095','David Lahmani','','h1986','h1987','labaton',{src:[fa('I2095','Farhi')],st:'record'});
+A('h2096','Isaac Khafif','m','h114121','h114122','other',{d:'1956',sp:['h1992'],src:[fa('I2096','Farhi')],st:'record'});
+A('h2098','Moise Khafif','m','h1992','h2096','labaton',{b:'1931',d:'15 Jan 2023',sp:['h2102'],src:[fa('I2098','Farhi')],st:'record'});
+A('h2099','Jacques Khafif','','h1992','h2096','labaton',{sp:['h2103'],src:[fa('I2099','Farhi')],st:'record'});
+A('h2101','David Edgar Btesh','m','','','other',{b:'4 Nov 1908',d:'4 Dec 1990',sp:['h159087'],src:[fa('I2101','Farhi')],st:'record'});
+A('h2102','Gloria Btesh','f','h2101','h159087','other',{b:'18 Oct 1946',d:'21 Apr 2025',sp:['h2098'],src:[fa('I2102','Farhi')],st:'record'});
+A('h2103','Melia Mimi Cohen','','','','other',{b:'17 Dec 1952',d:'23 Dec 2012',sp:['h2099'],src:[fa('I2103','Farhi')],st:'record'});
+A('h2104','Daoud Dayan','m','','','other',{b:'1908',d:'19 Jun 1951',sp:['h1993'],src:[fa('I2104','Farhi')],st:'record'});
+A('h2106','Moise Dayan','','h1993','h2104','labaton',{src:[fa('I2106','Farhi')],st:'record'});
+A('h2107','Siahou Dayan','','h1993','h2104','labaton',{b:'1940',d:'7 Jan 2020',sp:['h170627'],src:[fa('I2107','Farhi')],st:'record'});
+A('h2108','Rachel Dayan','','h1993','h2104','labaton',{sp:['h2109'],src:[fa('I2108','Farhi')],st:'record'});
+A('h2109','Zeki, Dibo Ajami','m','','','other',{b:'12 Dec 1921',d:'24 Dec 2013',sp:['h2108'],src:[fa('I2109','Farhi')],st:'record'});
+A('h2110','David Ajami','','h2108','h2109','labaton',{src:[fa('I2110','Farhi')],st:'record'});
+A('h2111','Ruti Ajami','','h2108','h2109','labaton',{sp:['h2160'],src:[fa('I2111','Farhi')],st:'record'});
+A('h2112','Lina Ajami','','h2108','h2109','labaton',{sp:['h2113'],src:[fa('I2112','Farhi')],st:'record'});
+A('h2113','Léo “Gilles“ Sion','','','','other',{sp:['h2112'],src:[fa('I2113','Farhi')],st:'record'});
+A('h2146','Léon “Lolo“ Dayan','','h1993','h2104','labaton',{src:[fa('I2146','Farhi')],st:'record'});
+A('h2147','Mouki Katri','','h2058','h2079','labaton',{src:[fa('I2147','Farhi')],st:'record'});
+A('h2160','Esequiel Holcman','','','','other',{sp:['h2111'],src:[fa('I2160','Farhi')],st:'record'});
+A('h52479','Robbie Conrad','','','','other',{sp:['r1328'],src:[fa('I52479','Farhi')],st:'record'});
+A('h52929','Daniela Kamkhagi','','','','other',{sp:['h160672'],src:[fa('I52929','Farhi')],st:'record'});
+A('h64741','Saul Chamoula','','','','other',{sp:['h64744'],src:[fa('I64741','Farhi')],st:'record'});
+A('h64744','Diana Betesh','','h2056','h2066','labaton',{sp:['h64741'],src:[fa('I64744','Farhi')],st:'record'});
+A('h69032','Selim Sasson-Ajami','','','','other',{sp:['h69036'],src:[fa('I69032','Farhi')],st:'record'});
+A('h69036','Sheila Choueke','f','r4076','h132710','labaton',{b:'6 Feb 1942',d:'May 2010',sp:['h69032'],src:[fa('I69036','Farhi')],st:'record'});
+A('h70471','Didier Sasson-Ajami','','h69036','h69032','labaton',{sp:['h87313'],src:[fa('I70471','Farhi')],st:'record'});
+A('h753','Liana Saadia','','','','other',{sp:['h754'],src:[fa('I753','Farhi')],st:'record'});
+A('h754','Albert " Berri" Soued','','h1981','h9851','labaton',{sp:['h753'],src:[fa('I754','Farhi')],st:'record'});
+A('h755','Morris Soued','','h754','h753','labaton',{src:[fa('I755','Farhi')],st:'record'});
+A('h756','Joseph Soued','','h754','h753','labaton',{src:[fa('I756','Farhi')],st:'record'});
+A('h81173','Carla Mansur','','','','other',{sp:['h170680'],src:[fa('I81173','Farhi')],st:'record'});
+A('h8309','Patricia Picciotto','','','','other',{sp:['h2075'],src:[fa('I8309','Farhi')],st:'record'});
+A('h8310','Menahem Khafif','','h1992','h2096','labaton',{b:'1931',d:'1956',src:[fa('I8310','Farhi')],st:'record'});
+A('h87313','Mio Kumano','','','','other',{sp:['h70471'],src:[fa('I87313','Farhi')],st:'record'});
+A('h87480','Talia Sasson-Ajami','','h69036','h69032','labaton',{sp:['h87482'],src:[fa('I87480','Farhi')],st:'record'});
+A('h87481','Aline Sasson-Ajami','','h69036','h69032','labaton',{sp:['h87483'],src:[fa('I87481','Farhi')],st:'record'});
+A('h87482','Freddy Fruhauf','','','','other',{sp:['h87480'],src:[fa('I87482','Farhi')],st:'record'});
+A('h87483','Israèl Atzmon','','','','other',{sp:['h87481'],src:[fa('I87483','Farhi')],st:'record'});
+A('h88006','Betty Cohab','','','','other',{sp:['h2075'],src:[fa('I88006','Farhi')],st:'record'});
+A('h88911','Mark Renton','','r1386','r1295','labaton',{src:[fa('I88911','Farhi')],st:'record'});
+A('h88917','Andrew Renton','','r1386','r1295','labaton',{src:[fa('I88917','Farhi')],st:'record'});
+A('h9851','Linda Dabbah','','','','other',{b:'1924',d:'12 Jan 2019',sp:['h1981'],src:[fa('I9851','Farhi')],st:'record'});
+A('h9852','Moise Soued','m','','','other',{src:[fa('I9852','Farhi')],st:'record'});
+A('h9853','Hillel, Helly Nahmad','','h2030','h2037','labaton',{src:[fa('I9853','Farhi')],st:'record'});
+A('h9854','Marielle Nahmad','','h2030','h2037','labaton',{sp:['h17711'],src:[fa('I9854','Farhi')],st:'record'});
+A('h9855','Joseph Nahmad','','h2030','h2037','labaton',{sp:['h198589'],src:[fa('I9855','Farhi')],st:'record'});
+A('h9858','Alberto Jamouss','','h2031','h2038','labaton',{src:[fa('I9858','Farhi')],st:'record'});
+A('h9859','Paula Jamouss','','h2031','h2038','labaton',{sp:['h9861'],src:[fa('I9859','Farhi')],st:'record'});
+A('h9860','Lea Jamouss','','h2031','h2038','labaton',{src:[fa('I9860','Farhi')],st:'record'});
+A('h9861','Benjamin Wajjestein','','','','other',{sp:['h9859'],src:[fa('I9861','Farhi')],st:'record'});
+A('h9862','Joseph Djemal','','','','other',{sp:['h2033'],src:[fa('I9862','Farhi')],st:'record'});
+A('h9863','Diana Djemal','','h2033','h9862','labaton',{sp:['h9866'],src:[fa('I9863','Farhi')],st:'record'});
+A('h9864','Maurizio Djemal','','h2033','h9862','labaton',{src:[fa('I9864','Farhi')],st:'record'});
+A('h9865','Alberto Djemal','','h2033','h9862','labaton',{src:[fa('I9865','Farhi')],st:'record'});
+A('h9866','Ronny Shayo','','','','other',{b:'3 Jul',sp:['h9863'],src:[fa('I9866','Farhi')],st:'record'});
+A('h9867','Emy Shayo','','h2034','h2036','labaton',{src:[fa('I9867','Farhi')],st:'record'});
+A('h9868','Ramon Shayo','','h2034','h2036','labaton',{b:'1975',d:'24 Dec 1989',src:[fa('I9868','Farhi')],st:'record'});
+A('h9869','Daniella, L Shayo','','h2034','h2036','labaton',{src:[fa('I9869','Farhi')],st:'record'});
+A('h9870','Sandra Michaan','','','','other',{sp:['h2035'],src:[fa('I9870','Farhi')],st:'record'});
+A('h9873','Joseph Soued','','h2035','h9870','labaton',{src:[fa('I9873','Farhi')],st:'record'});
+A('h9874','Nathalie Soued','','h2035','h9870','labaton',{src:[fa('I9874','Farhi')],st:'record'});
+A('h9875','Alberto Soued','','h2035','h9870','labaton',{src:[fa('I9875','Farhi')],st:'record'});
+A('r1','Rabbi Shaul J. Kassin','','r12','r11','labaton',{b:'24 Aug 1921',d:'Dec 2018',sp:['r2'],src:[fa('I1','Roffe')],st:'record'});
+A('r1082','Sofia Yemal','','latife','r1226','labaton',{sp:['r1232'],src:[fa('I1082','Roffe')],st:'record'});
+A('r11','Rabbi Jacob S. Kassin','','','','other',{b:'Apr 1900',d:'6 Dec 1994',sp:['r12'],src:[fa('I11','Roffe')],st:'record'});
+A('r1189','Sarah Labaton','','helphon','r304','labaton',{src:[fa('I1189','Roffe')],st:'record'});
+A('r1190','Rabbi Helfon Labaton','','r302','r1602','labaton',{d:'1907',src:[fa('I1190','Roffe')],st:'record'});
+A('r1191','Shimon Barmatz','','','','other',{b:'1922',sp:['r334'],src:[fa('I1191','Roffe')],st:'record'});
+A('r1193','Esther Lobaton Husney','','r1444','r1439','labaton',{sp:['r1525'],src:[fa('I1193','Roffe')],st:'record'});
+A('r1194','Mordecai Labaton','','r1444','r1439','labaton',{b:'26 Feb 1891',d:'1912',src:[fa('I1194','Roffe')],st:'record'});
+A('r1195','Abraham Labaton','','r1444','r1439','labaton',{b:'1900',d:'1920',src:[fa('I1195','Roffe')],st:'record'});
+A('r1196','Ezra Labaton','','r1444','r1439','labaton',{b:'1896',d:'14 Mar 1987',sp:['r1397'],src:[fa('I1196','Roffe')],st:'record'});
+A('r1197','Max Labaton','','r1444','r1439','labaton',{b:'15 Jul 1904',d:'4 May 1978',sp:['r1993'],src:[fa('I1197','Roffe')],st:'record'});
+A('r1198','Elizabeth Labaton','','r1444','r1439','labaton',{b:'1909',src:[fa('I1198','Roffe')],st:'record'});
+A('r1199','Sarah Labaton','','r1444','r1439','labaton',{b:'1914',sp:['r433'],src:[fa('I1199','Roffe')],st:'record'});
+A('r12','Mazal Hedaya','f','r294','r256','labaton',{b:'1902',d:'25 Mar 1980',sp:['r11'],src:[fa('I12','Roffe')],st:'record'});
+A('r1200','Rose Labaton','','r1444','r1439','labaton',{b:'1916',sp:['r1526'],src:[fa('I1200','Roffe')],st:'record'});
+A('r1201','Stanley Labaton','','r1196','r1397','labaton',{sp:['r1299'],src:[fa('I1201','Roffe')],st:'record'});
+A('r1202','Alfred Labaton','','r1196','r1397','labaton',{b:'1 Jul 1916',d:'18 Aug 1986',sp:['r1405'],src:[fa('I1202','Roffe')],st:'record'});
+A('r1203','Roy Labaton','','r1196','r1397','labaton',{sp:['r1298'],src:[fa('I1203','Roffe')],st:'record'});
+A('r1205','Florence Labaton','','r1196','r1397','labaton',{b:'31 Aug 1920',d:'28 Sep 1986',sp:['r1428'],src:[fa('I1205','Roffe')],st:'record'});
+A('r1206','Gloria Labaton','','r1196','r1397','labaton',{b:'8 Aug 1924',sp:['r1390'],src:[fa('I1206','Roffe')],st:'record'});
+A('r1207','Esther Labaton','','r1196','r1397','labaton',{b:'18 Dec 1922',sp:['r1398'],src:[fa('I1207','Roffe')],st:'record'});
+A('r1208','Grace Labaton','','r1196','r1397','labaton',{b:'12 Dec 1918',d:'15 Jun 2008',sp:['r1399'],src:[fa('I1208','Roffe')],st:'record'});
+A('r1209','Abraham Labaton','','r1197','r1993','labaton',{b:'1926',d:'1992',sp:['r1211'],src:[fa('I1209','Roffe')],st:'record'});
+A('r1210','Edward Labaton','','r1197','r1993','labaton',{sp:['r1215'],src:[fa('I1210','Roffe')],st:'record'});
+A('r1211','Rene Harari','','','','other',{sp:['r1209'],src:[fa('I1211','Roffe')],st:'record'});
+A('r1215','Laura Wasserman','','','','other',{sp:['r1210'],src:[fa('I1215','Roffe')],st:'record'});
+A('r1225','Jack Yemal','','latife','r1226','labaton',{sp:['r1235'],src:[fa('I1225','Roffe')],st:'record'});
+A('r1226','E. Yemal','','','','other',{sp:['latife'],src:[fa('I1226','Roffe')],st:'record'});
+A('r1227','Jacobo Mizrahi','','','','other',{d:'1956',sp:['bolisa'],src:[fa('I1227','Roffe')],st:'record'});
+A('r1228','Bahia Cohen','','','','other',{sp:['saul'],src:[fa('I1228','Roffe')],st:'record'});
+A('r1229','Alberto Labaton','','marcos','r1808','labaton',{b:'10 Sep 1914',d:'28 Nov 1992',sp:['r1607'],src:[fa('I1229','Roffe')],st:'record'});
+A('r1230','Salomon Labaton','','marcos','r1808','labaton',{b:'7 Oct 1919',sp:['r1322'],src:[fa('I1230','Roffe')],st:'record'});
+A('r1231','Sarina Labaton','','marcos','r1808','labaton',{b:'15 Jul 1903',d:'27 Dec 1999',sp:['r1237'],src:[fa('I1231','Roffe')],st:'record'});
+A('r1232','Raul Labaton','','marcos','r1808','labaton',{b:'10 Sep 1912',sp:['r1082'],src:[fa('I1232','Roffe')],st:'record'});
+A('r1233','Adela Labaton','','marcos','r1808','labaton',{b:'24 Jul 1910',sp:['r1238'],src:[fa('I1233','Roffe')],st:'record'});
+A('r1234','Margarita Labaton','','marcos','r1808','labaton',{b:'18 Mar 1918',sp:['r1821'],src:[fa('I1234','Roffe')],st:'record'});
+A('r1235','Victoria Labaton','','marcos','r1808','labaton',{b:'12 Oct 1921',sp:['r1225'],src:[fa('I1235','Roffe')],st:'record'});
+A('r1236','Rene Hanono','','r1233','r1238','labaton',{src:[fa('I1236','Roffe')],st:'record'});
+A('r1237','Alberto Mohades','','','','other',{sp:['r1231'],src:[fa('I1237','Roffe')],st:'record'});
+A('r1238','Ezra Hanono','','','','other',{sp:['r1233'],src:[fa('I1238','Roffe')],st:'record'});
+A('r1239','Olga Yemal','','latife','r1226','labaton',{src:[fa('I1239','Roffe')],st:'record'});
+A('r1240','Marcos Alberto Labaton','','r1229','r1607','labaton',{sp:['r1435'],src:[fa('I1240','Roffe')],st:'record'});
+A('r1241','Isaac Julio Labaton','','r1229','r1607','labaton',{sp:['r1608'],src:[fa('I1241','Roffe')],st:'record'});
+A('r1242','Luis David Labaton','','r1229','r1607','labaton',{sp:['r1807'],src:[fa('I1242','Roffe')],st:'record'});
+A('r1243','Ester Silvia Labaton','','r1229','r1607','labaton',{sp:['r1254'],src:[fa('I1243','Roffe')],st:'record'});
+A('r1254','Antonio Ricardo Weisz','','','','other',{sp:['r1243'],src:[fa('I1254','Roffe')],st:'record'});
+A('r1257','Marcos Labaton','','r1232','r1082','labaton',{src:[fa('I1257','Roffe')],st:'record'});
+A('r1258','Marcos Labaton','','r1230','r1322','labaton',{sp:['r1351'],src:[fa('I1258','Roffe')],st:'record'});
+A('r1259','Ester Adriana Labaton','','r1230','r1322','labaton',{b:'30 Aug 1956',d:'7 Jul 1999',src:[fa('I1259','Roffe')],st:'record'});
+A('r1260','Eduardo David Labaton','','r1230','r1322','labaton',{src:[fa('I1260','Roffe')],st:'record'});
+A('r1264','Salomon Mohades','','r1231','r1237','labaton',{src:[fa('I1264','Roffe')],st:'record'});
+A('r1265','Esther Mohades','','r1231','r1237','labaton',{sp:['r1578'],src:[fa('I1265','Roffe')],st:'record'});
+A('r1266','Elvira Mohades','','r1231','r1237','labaton',{sp:['r1579'],src:[fa('I1266','Roffe')],st:'record'});
+A('r1267','Noemi Mohades','','r1231','r1237','labaton',{src:[fa('I1267','Roffe')],st:'record'});
+A('r1268','Elias Labaton','','r1232','r1082','labaton',{src:[fa('I1268','Roffe')],st:'record'});
+A('r1271','Latife Labaton','','r1232','r1082','labaton',{sp:['r1580'],src:[fa('I1271','Roffe')],st:'record'});
+A('r1272','Esther Labaton','','r1232','r1082','labaton',{sp:['r1583'],src:[fa('I1272','Roffe')],st:'record'});
+A('r1273','Alberto Labaton','','r1232','r1082','labaton',{src:[fa('I1273','Roffe')],st:'record'});
+A('r1274','Sarita Labaton','','saul','r1228','labaton',{src:[fa('I1274','Roffe')],st:'record'});
+A('r1275','Rebecca Labaton','','saul','r1228','labaton',{src:[fa('I1275','Roffe')],st:'record'});
+A('r1276','Ricardo Labaton','','saul','r1228','labaton',{src:[fa('I1276','Roffe')],st:'record'});
+A('r1277','Mirta Labaton','','saul','r1228','labaton',{src:[fa('I1277','Roffe')],st:'record'});
+A('r1278','Diana Labaton','','saul','r1228','labaton',{src:[fa('I1278','Roffe')],st:'record'});
+A('r1279','Eleazer Labaton','','meir','r1383','labaton',{b:'1889',d:'1971',sp:['r1297'],src:[fa('I1279','Roffe')],st:'record'});
+A('r1280','Abraham Labaton','','meir','r1383','labaton',{b:'12 Feb 1891',d:'Sep 1974',sp:['r1315'],src:[fa('I1280','Roffe')],st:'record'});
+A('r1281','Bolise Labaton','','meir','r1383','labaton',{src:[fa('I1281','Roffe')],st:'record'});
+A('r1282','Bahie Labaton','','meir','r1383','labaton',{sp:['r1995'],src:[fa('I1282','Roffe')],st:'record'});
+A('r1283','Leon Labaton','','meir','r1383','labaton',{src:[fa('I1283','Roffe')],st:'record'});
+A('r1284','Marcos Labaton','','meir','r1383','labaton',{sp:['r1996'],src:[fa('I1284','Roffe')],st:'record'});
+A('r1285','Isaac Labaton','m','meir','r1383','labaton',{b:'May 1904',d:'1968',sp:['r1577'],src:[fa('I1285','Roffe')],st:'record'});
+A('r1286','Gladys Labaton','','r1279','r1297','labaton',{sp:['h159474'],src:[fa('I1286','Roffe')],st:'record'});
+A('r1287','Myer Labaton','','r1279','r1297','labaton',{src:[fa('I1287','Roffe')],st:'record'});
+A('r1288','Rachel Labaton','','r1279','r1297','labaton',{sp:['h159480'],src:[fa('I1288','Roffe')],st:'record'});
+A('r1289','Adele Labaton','','r1279','r1297','labaton',{sp:['h159482'],src:[fa('I1289','Roffe')],st:'record'});
+A('r1290','Violet Labaton','','r1279','r1297','labaton',{sp:['h159483'],src:[fa('I1290','Roffe')],st:'record'});
+A('r1291','Selim Labaton','','r1279','r1297','labaton',{sp:['r1326'],src:[fa('I1291','Roffe')],st:'record'});
+A('r1292','Meir Labaton','','r1281','','labaton',{src:[fa('I1292','Roffe')],st:'record'});
+A('r1293','Gladys Labaton','','r1281','','labaton',{src:[fa('I1293','Roffe')],st:'record'});
+A('r1295','Michael Renton','','','','other',{sp:['r1386'],src:[fa('I1295','Roffe')],st:'record'});
+A('r1296','Leon Davies','','','','other',{sp:['r1386'],src:[fa('I1296','Roffe')],st:'record'});
+A('r1297','Victoria','','','','other',{b:'1924',d:'1974',sp:['r1279'],src:[fa('I1297','Roffe')],st:'record'});
+A('r1298','Roberta Riegelhaupt','','','','other',{sp:['r1203'],src:[fa('I1298','Roffe')],st:'record'});
+A('r1299','Alice Harari','','','','other',{sp:['r1201'],src:[fa('I1299','Roffe')],st:'record'});
+A('r13','Altoon Kassin','','r12','r11','labaton',{b:'1922',d:'Abt 1927',src:[fa('I13','Roffe')],st:'record'});
+A('r1300','Meir Labaton','','r1284','r1996','labaton',{src:[fa('I1300','Roffe')],st:'record'});
+A('r1301','Alegra Labaton','','r1284','r1996','labaton',{sp:['r1576'],src:[fa('I1301','Roffe')],st:'record'});
+A('r1302','Marcos Labaton','','r1284','r1996','labaton',{src:[fa('I1302','Roffe')],st:'record'});
+A('r1303','Emy Labaton','','r1284','r1996','labaton',{sp:['r1304'],src:[fa('I1303','Roffe')],st:'record'});
+A('r1304','Jose Zeitune','','','','other',{sp:['r1303'],src:[fa('I1304','Roffe')],st:'record'});
+A('r1305','Gladys Labaton','','r1285','r1577','labaton',{src:[fa('I1305','Roffe')],st:'record'});
+A('r1306','Mario Labaton','','r1285','r1577','labaton',{src:[fa('I1306','Roffe')],st:'record'});
+A('r1307','Adriana Labaton','','r1285','r1577','labaton',{sp:['h159492'],src:[fa('I1307','Roffe')],st:'record'});
+A('r1308','Jose Labaton','','r1285','r1577','labaton',{src:[fa('I1308','Roffe')],st:'record'});
+A('r1309','Claudia Labaton','','r1285','r1577','labaton',{src:[fa('I1309','Roffe')],st:'record'});
+A('r1310','Danielle Labaton','','r1308','','labaton',{src:[fa('I1310','Roffe')],st:'record'});
+A('r1311','Ruth Labaton','','r1308','','labaton',{src:[fa('I1311','Roffe')],st:'record'});
+A('r1312','Ari Labaton','','r1308','','labaton',{src:[fa('I1312','Roffe')],st:'record'});
+A('r1313','Marcello Labaton','','r1306','','labaton',{src:[fa('I1313','Roffe')],st:'record'});
+A('r1314','Sylvia Labaton','','r1306','','labaton',{src:[fa('I1314','Roffe')],st:'record'});
+A('r1315','Bahie Shalom','f','h103010','h130556','other',{b:'15 Sep 1904',d:'Jul 2003',sp:['r1280'],src:[fa('I1315','Roffe')],st:'record'});
+A('r1316','Myer Labaton','','r1280','r1315','labaton',{b:'1920',sp:['r1319'],src:[fa('I1316','Roffe')],st:'record'});
+A('r1317','Vivian Labaton','','r1280','r1315','labaton',{sp:['r1321'],src:[fa('I1317','Roffe')],st:'record'});
+A('r1319','Renee Sharim','','','','other',{sp:['r1316'],src:[fa('I1319','Roffe')],st:'record'});
+A('r1320','Fortuna Labaton','','marcos','r1808','labaton',{b:'23 Mar 1916',d:'18 Oct 1938',sp:['r1819'],src:[fa('I1320','Roffe')],st:'record'});
+A('r1321','Ruth Btesh','','','','other',{sp:['r1317'],src:[fa('I1321','Roffe')],st:'record'});
+A('r1322','Alegre Levy','','','','other',{b:'22 Jul 1925',sp:['r1230'],src:[fa('I1322','Roffe')],st:'record'});
+A('r1323','Brian Labaton','','r1317','r1321','labaton',{src:[fa('I1323','Roffe')],st:'record'});
+A('r1324','Fiona Labaton','','r1317','r1321','labaton',{sp:['r1325'],src:[fa('I1324','Roffe')],st:'record'});
+A('r1325','Saul Becker','','','','other',{sp:['r1324'],src:[fa('I1325','Roffe')],st:'record'});
+A('r1326','Eve Guise','','','','other',{sp:['r1291'],src:[fa('I1326','Roffe')],st:'record'});
+A('r1327','Luis Labaton','','r1291','r1326','labaton',{sp:['r1329'],src:[fa('I1327','Roffe')],st:'record'});
+A('r1328','Michelle Labaton','','r1291','r1326','labaton',{sp:['h52479'],src:[fa('I1328','Roffe')],st:'record'});
+A('r1329','Tracy Hyman','','','','other',{sp:['r1327'],src:[fa('I1329','Roffe')],st:'record'});
+A('r1349','Sarah Labaton','','meir','r1383','labaton',{sp:['r1997'],src:[fa('I1349','Roffe')],st:'record'});
+A('r1350','Adela Labaton','','meir','r1383','labaton',{sp:['r2008'],src:[fa('I1350','Roffe')],st:'record'});
+A('r1351','Estrella Silvia Najmias','','','','other',{sp:['r1258'],src:[fa('I1351','Roffe')],st:'record'});
+A('r1383','Furha Fenan','','','','other',{sp:['meir'],src:[fa('I1383','Roffe')],st:'record'});
+A('r1384','Gladys Labaton','','r1280','r1315','labaton',{b:'1923',sp:['r1385'],src:[fa('I1384','Roffe')],st:'record'});
+A('r1385','Bernard Landes','','','','other',{sp:['r1384'],src:[fa('I1385','Roffe')],st:'record'});
+A('r1386','Yvonne Labaton','','r1280','r1315','labaton',{sp:['r1295','r1296'],src:[fa('I1386','Roffe')],st:'record'});
+A('r139','Margaret Mamiye','','','','other',{sp:['r16'],src:[fa('I139','Roffe')],st:'record'});
+A('r1390','Sam Sutton','','','','other',{b:'1917',d:'1952',sp:['r1206'],src:[fa('I1390','Roffe')],st:'record'});
+A('r1397','Sarah Husney','','','','other',{b:'4 Feb 1897',d:'27 Sep 1993',sp:['r1196'],src:[fa('I1397','Roffe')],st:'record'});
+A('r1398','Abner Morse','','','','other',{sp:['r1207'],src:[fa('I1398','Roffe')],st:'record'});
+A('r1399','Jack Moussan','','','','other',{sp:['r1208'],src:[fa('I1399','Roffe')],st:'record'});
+A('r14','Charlotte Kassin','','r12','r11','labaton',{sp:['r99'],src:[fa('I14','Roffe')],st:'record'});
+A('r1402','Sylvia Labaton','','r1197','r1993','labaton',{sp:['r7941'],src:[fa('I1402','Roffe')],st:'record'});
+A('r1404','Arnold Labaton','','r1197','r1993','labaton',{sp:['r3527'],src:[fa('I1404','Roffe')],st:'record'});
+A('r1405','Doris Haber','','','','other',{sp:['r1202'],src:[fa('I1405','Roffe')],st:'record'});
+A('r1428','Raul Harari','','','','other',{b:'10 Oct 1925',sp:['r1205'],src:[fa('I1428','Roffe')],st:'record'});
+A('r1435','Monica Abramovich Atelman','','','','other',{sp:['r1240'],src:[fa('I1435','Roffe')],st:'record'});
+A('r1439','Grace Husney','','','','other',{sp:['r1444'],src:[fa('I1439','Roffe')],st:'record'});
+A('r1444','Aboud Labaton','m','r302','r1602','labaton',{b:'1860',d:'1944',sp:['r1439'],src:[fa('I1444','Roffe')],st:'record'});
+A('r1487','Gladys Labaton','','r1197','r1993','labaton',{b:'1928',d:'1940',src:[fa('I1487','Roffe')],st:'record'});
+A('r15','Albert J. Kassin','','r12','r11','labaton',{sp:['r1725'],src:[fa('I15','Roffe')],st:'record'});
+A('r1511','Pauline Labaton','','r1196','r1397','labaton',{b:'1919',src:[fa('I1511','Roffe')],st:'record'});
+A('r1512','Sydney Labaton','','r1196','r1397','labaton',{b:'1925',src:[fa('I1512','Roffe')],st:'record'});
+A('r1525','Abraham Shabot Esses','','','','other',{sp:['r1193'],src:[fa('I1525','Roffe')],st:'record'});
+A('r1526','Solomon Bissu','','','','other',{sp:['r1200'],src:[fa('I1526','Roffe')],st:'record'});
+A('r1527','Alfred Bissu','','r1200','r1526','labaton',{src:[fa('I1527','Roffe')],st:'record'});
+A('r1528','Miriam Bissu','','r1200','r1526','labaton',{src:[fa('I1528','Roffe')],st:'record'});
+A('r1539','Moises Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2022'],src:[fa('I1539','Roffe')],st:'record'});
+A('r1540','Alfred Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2039'],src:[fa('I1540','Roffe')],st:'record'});
+A('r1541','Marcos Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2074'],src:[fa('I1541','Roffe')],st:'record'});
+A('r1542','Joe Labaton','','r1444','r1439','labaton',{b:'1902',src:[fa('I1542','Roffe')],st:'record'});
+A('r1543','Grace Labaton','','r1542','','labaton',{src:[fa('I1543','Roffe')],st:'record'});
+A('r1575','Margarita Yemal','','latife','r1226','labaton',{sp:['r1826'],src:[fa('I1575','Roffe')],st:'record'});
+A('r1576','Harari','','','','other',{sp:['r1301'],src:[fa('I1576','Roffe')],st:'record'});
+A('r1577','Pearl Levy','','','','other',{sp:['r1285'],src:[fa('I1577','Roffe')],st:'record'});
+A('r1578','El Assir','','','','other',{sp:['r1265'],src:[fa('I1578','Roffe')],st:'record'});
+A('r1579','Leon Micha','','','','other',{sp:['r1266'],src:[fa('I1579','Roffe')],st:'record'});
+A('r1580','Plotnick','','','','other',{sp:['r1271'],src:[fa('I1580','Roffe')],st:'record'});
+A('r1583','Cohen Sabban','','','','other',{sp:['r1272'],src:[fa('I1583','Roffe')],st:'record'});
+A('r16','Isaac J. Kassin','','r12','r11','labaton',{sp:['r139'],src:[fa('I16','Roffe')],st:'record'});
+A('r1602','Vida Missry','','','','other',{sp:['r302'],src:[fa('I1602','Roffe')],st:'record'});
+A('r1605','Helfon Labaton','','r301','','labaton',{b:'Aug 1870',src:[fa('I1605','Roffe')],st:'record'});
+A('r1606','Yaakov Labaton','','r301','','labaton',{b:'May 1873',src:[fa('I1606','Roffe')],st:'record'});
+A('r1607','Judith Jaber','','','','other',{b:'1924',sp:['r1229'],src:[fa('I1607','Roffe')],st:'record'});
+A('r1608','Miriam Hirschfeld','','','','other',{sp:['r1241'],src:[fa('I1608','Roffe')],st:'record'});
+A('r162','Carol Calderone','','','','other',{sp:['r17'],src:[fa('I162','Roffe')],st:'record'});
+A('r17','Meyer J. Kassin','','r12','r11','labaton',{b:'4 Sep 1934',d:'3 Apr 2015',sp:['r162'],src:[fa('I17','Roffe')],st:'record'});
+A('r1725','Gladys Kassab','','','','other',{sp:['r15'],src:[fa('I1725','Roffe')],st:'record'});
+A('r18','Leon J. Kassin','','r12','r11','labaton',{src:[fa('I18','Roffe')],st:'record'});
+A('r1807','Jane Fairley','','','','other',{sp:['r1242'],src:[fa('I1807','Roffe')],st:'record'});
+A('r1808','Esther Harari','','','','other',{sp:['marcos'],src:[fa('I1808','Roffe')],st:'record'});
+A('r1811','Ester Hanono','','r1233','r1238','labaton',{src:[fa('I1811','Roffe')],st:'record'});
+A('r1812','Marcos Hanono','','r1233','r1238','labaton',{src:[fa('I1812','Roffe')],st:'record'});
+A('r1813','Saul Hanono','','r1233','r1238','labaton',{src:[fa('I1813','Roffe')],st:'record'});
+A('r1814','Alicia Hanono','','r1233','r1238','labaton',{src:[fa('I1814','Roffe')],st:'record'});
+A('r1815','Mari Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1815','Roffe')],st:'record'});
+A('r1816','Bahie Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1816','Roffe')],st:'record'});
+A('r1817','Sari Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1817','Roffe')],st:'record'});
+A('r1818','Moshe Mizrahi','','bolisa','r1227','labaton',{b:'7 Feb 1914',d:'1997',sp:['r3486'],src:[fa('I1818','Roffe')],st:'record'});
+A('r1819','Jose Mizrahi','','bolisa','r1227','labaton',{sp:['r1320'],src:[fa('I1819','Roffe')],st:'record'});
+A('r1820','Selim Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1820','Roffe')],st:'record'});
+A('r1821','Isaac Mizrahi','','bolisa','r1227','labaton',{sp:['r1234'],src:[fa('I1821','Roffe')],st:'record'});
+A('r1822','Alberto Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1822','Roffe')],st:'record'});
+A('r1823','Moises Mizrahi','','bolisa','r1227','labaton',{src:[fa('I1823','Roffe')],st:'record'});
+A('r1824','Sari Yemal','','latife','r1226','labaton',{src:[fa('I1824','Roffe')],st:'record'});
+A('r1825','Selim Yemal','','latife','r1226','labaton',{src:[fa('I1825','Roffe')],st:'record'});
+A('r1826','Alberto Mizrahi','','','','other',{sp:['r1575'],src:[fa('I1826','Roffe')],st:'record'});
+A('r19','Moshe Morris J. Kassin','','r12','r11','labaton',{sp:['r191'],src:[fa('I19','Roffe')],st:'record'});
+A('r191','Rachel Hedaya','','r259','r265','labaton',{sp:['r19'],src:[fa('I191','Roffe')],st:'record'});
+A('r1951','Dweck','','','','other',{sp:['gila'],src:[fa('I1951','Roffe')],st:'record'});
+A('r1959','Selma Azrak','','','','other',{sp:['albert'],src:[fa('I1959','Roffe')],st:'record'});
+A('r1961','Ruth Bassan','','','','other',{sp:['sion'],src:[fa('I1961','Roffe')],st:'record'});
+A('r1962','Ezra Dabah','m','','','other',{src:[fa('I1962','Roffe')],st:'record'});
+A('r1964','Mac Haddad','m','','','other',{src:[fa('I1964','Roffe')],st:'record'});
+A('r1993','Jennie Blanco','','','','other',{b:'14 Sep 1904',d:'27 Jul 1998',sp:['r1197'],src:[fa('I1993','Roffe')],st:'record'});
+A('r1995','Meir Masrie','','','','other',{sp:['r1282'],src:[fa('I1995','Roffe')],st:'record'});
+A('r1996','Adele Totah','','','','other',{sp:['r1284'],src:[fa('I1996','Roffe')],st:'record'});
+A('r1997','Hanano','','','','other',{sp:['r1349'],src:[fa('I1997','Roffe')],st:'record'});
+A('r1998','Adela Labaton','','r1285','r1577','labaton',{sp:['r1999'],src:[fa('I1998','Roffe')],st:'record'});
+A('r1999','Joshua Antebi','','','','other',{sp:['r1998'],src:[fa('I1999','Roffe')],st:'record'});
+A('r2','Freida Seruya','','','','other',{b:'6 Jan 1929',d:'12 Aug 2024',sp:['r1'],src:[fa('I2','Roffe')],st:'record'});
+A('r20','David J. Kassin','','r12','r11','labaton',{b:'1939',d:'25 Aug 1964',src:[fa('I20','Roffe')],st:'record'});
+A('r2000','Carole Labaton','','r1316','r1319','labaton',{sp:['r2002'],src:[fa('I2000','Roffe')],st:'record'});
+A('r2001','Adrian Labaton','','r1316','r1319','labaton',{sp:['r2003'],src:[fa('I2001','Roffe')],st:'record'});
+A('r2002','Aziz Mayeri','','','','other',{sp:['r2000'],src:[fa('I2002','Roffe')],st:'record'});
+A('r2003','Jenny','','','','other',{sp:['r2001'],src:[fa('I2003','Roffe')],st:'record'});
+A('r2008','Joshua Antebi','','','','other',{sp:['r1350'],src:[fa('I2008','Roffe')],st:'record'});
+A('r2018','Grace Bissu','','r1200','r1526','labaton',{src:[fa('I2018','Roffe')],st:'record'});
+A('r2019','Elliot Bissu','','r1200','r1526','labaton',{src:[fa('I2019','Roffe')],st:'record'});
+A('r2021','Polly Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2038'],src:[fa('I2021','Roffe')],st:'record'});
+A('r2022','Antonia Ashkenazi Dabbah','','','','other',{sp:['r1539'],src:[fa('I2022','Roffe')],st:'record'});
+A('r2025','Sofia Shabot Askenazi','','r1539','r2022','labaton',{sp:['r2036'],src:[fa('I2025','Roffe')],st:'record'});
+A('r2033','Graciela Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2702','r2707'],src:[fa('I2033','Roffe')],st:'record'});
+A('r2034','Rosa Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2073'],src:[fa('I2034','Roffe')],st:'record'});
+A('r2036','Salomon Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2025'],src:[fa('I2036','Roffe')],st:'record'});
+A('r2038','Salomon Hamui Sultan','','','','other',{sp:['r2021'],src:[fa('I2038','Roffe')],st:'record'});
+A('r2039','Esther Cherem','','','','other',{sp:['r1540'],src:[fa('I2039','Roffe')],st:'record'});
+A('r2042','Salomon Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2053'],src:[fa('I2042','Roffe')],st:'record'});
+A('r2046','Margarita Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2080'],src:[fa('I2046','Roffe')],st:'record'});
+A('r2053','Raquel Zonana Yedid','','','','other',{sp:['r2042'],src:[fa('I2053','Roffe')],st:'record'});
+A('r207','Jack Hanono','','','','other',{sp:['r21'],src:[fa('I207','Roffe')],st:'record'});
+A('r2073','Simon Betech Cattan','','','','other',{sp:['r2034'],src:[fa('I2073','Roffe')],st:'record'});
+A('r2074','Adela Saade Harari','','','','other',{sp:['r1541'],src:[fa('I2074','Roffe')],st:'record'});
+A('r2080','Nathan Marcos Sethon','','','','other',{sp:['r2046'],src:[fa('I2080','Roffe')],st:'record'});
+A('r2081','José Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2082'],src:[fa('I2081','Roffe')],st:'record'});
+A('r2082','Zequié Manzur','','','','other',{sp:['r2081'],src:[fa('I2082','Roffe')],st:'record'});
+A('r2087','Ruth Shabot Lobaton','','r1193','r1525','labaton',{sp:['r2088'],src:[fa('I2087','Roffe')],st:'record'});
+A('r2088','Isaac Massri Dahab','','','','other',{sp:['r2087'],src:[fa('I2088','Roffe')],st:'record'});
+A('r2091','Rabbi Shlomo Lobaton','m','r302','r1602','labaton',{b:'Mar 1882',d:'1952',sp:['r2094'],src:[fa('I2091','Roffe')],st:'record'});
+A('r2094','Latife Sasson','','','','other',{b:'1885',d:'1950',sp:['r2091'],src:[fa('I2094','Roffe')],st:'record'});
+A('r2095','Marcos Lobaton Sasson','m','r2091','r2094','labaton',{b:'19 Dec 1905',d:'18 Dec 1974',sp:['r2096'],src:[fa('I2095','Roffe')],st:'record'});
+A('r2096','Pola Chacra Dueck','','','','other',{b:'14 Apr 1915',d:'7 Apr 1983',sp:['r2095'],src:[fa('I2096','Roffe')],st:'record'});
+A('r2097','Linda Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2099'],src:[fa('I2097','Roffe')],st:'record'});
+A('r2098','Estrella Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2149'],src:[fa('I2098','Roffe')],st:'record'});
+A('r2099','Marcos Masri Sabaj','','','','other',{b:'15 Jul 1923',sp:['r2097'],src:[fa('I2099','Roffe')],st:'record'});
+A('r21','Esther Kassin','','r12','r11','labaton',{sp:['r207'],src:[fa('I21','Roffe')],st:'record'});
+A('r2140','Salomon Lobaton Chacra','','r2095','r2096','labaton',{b:'18 Apr 1936',d:'22 Jun 1990',sp:['r2178'],src:[fa('I2140','Roffe')],st:'record'});
+A('r2141','Isidoro Lobaton Chacra','','r2095','r2096','labaton',{b:'5 Apr 1938',d:'21 Apr 2002',sp:['r2197','r2217'],src:[fa('I2141','Roffe')],st:'record'});
+A('r2142','Rosa Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2220'],src:[fa('I2142','Roffe')],st:'record'});
+A('r2143','Mery Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2235'],src:[fa('I2143','Roffe')],st:'record'});
+A('r2144','Alberto Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2241'],src:[fa('I2144','Roffe')],st:'record'});
+A('r2145','Celia Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2244'],src:[fa('I2145','Roffe')],st:'record'});
+A('r2146','Jose Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2249'],src:[fa('I2146','Roffe')],st:'record'});
+A('r2147','Sofia Lobaton Chacra','','r2095','r2096','labaton',{sp:['r2253'],src:[fa('I2147','Roffe')],st:'record'});
+A('r2148','Vida Lobaton Sasson','','r2091','r2094','labaton',{b:'8 Jun 1908',sp:['r2256'],src:[fa('I2148','Roffe')],st:'record'});
+A('r2149','Jose Jafif Darwich','','','','other',{sp:['r2098'],src:[fa('I2149','Roffe')],st:'record'});
+A('r217','Rabbi Avraham Kassin','','','','other',{b:'1895',d:'1965',sp:['r219'],src:[fa('I217','Roffe')],st:'record'});
+A('r2178','Mery Kassin Masri','','','','other',{sp:['r2140'],src:[fa('I2178','Roffe')],st:'record'});
+A('r219','Sarah Hedaya Falak','','r258','r264','labaton',{sp:['r217'],src:[fa('I219','Roffe')],st:'record'});
+A('r2197','Sara Silvera Sasson','','','','other',{sp:['r2141'],src:[fa('I2197','Roffe')],st:'record'});
+A('r2217','Margot Hanono Cherem','','','','other',{sp:['r2141'],src:[fa('I2217','Roffe')],st:'record'});
+A('r2220','Jaime Fasja Lobaton','','','','other',{b:'23 Oct 1926',sp:['r2142'],src:[fa('I2220','Roffe')],st:'record'});
+A('r2235','Marcos Abadi Tawil','','','','other',{sp:['r2143'],src:[fa('I2235','Roffe')],st:'record'});
+A('r2241','Esther Asch Berdichevzky','','','','other',{sp:['r2144'],src:[fa('I2241','Roffe')],st:'record'});
+A('r2244','Isidoro Masri Bazbaz','','','','other',{sp:['r2145'],src:[fa('I2244','Roffe')],st:'record'});
+A('r2249','Mily Abadi Ashkenazi','','','','other',{sp:['r2146'],src:[fa('I2249','Roffe')],st:'record'});
+A('r2253','Obadia Ini Sasson','','','','other',{sp:['r2147'],src:[fa('I2253','Roffe')],st:'record'});
+A('r2256','Abraham Saade Abadi','','','','other',{b:'1 Jan 1900',sp:['r2148'],src:[fa('I2256','Roffe')],st:'record'});
+A('r2257','Jacobo Saade Lobaton','','r2148','r2256','labaton',{src:[fa('I2257','Roffe')],st:'record'});
+A('r2258','Salomon Saade Lobaton','','r2148','r2256','labaton',{sp:['r2259'],src:[fa('I2258','Roffe')],st:'record'});
+A('r2259','Fortuna Betech Cattan','','','','other',{sp:['r2258'],src:[fa('I2259','Roffe')],st:'record'});
+A('r2264','Raquel Saade Lobaton','','r2148','r2256','labaton',{sp:['r2266'],src:[fa('I2264','Roffe')],st:'record'});
+A('r2265','Linda Saade Lobaton','','r2148','r2256','labaton',{sp:['r2273'],src:[fa('I2265','Roffe')],st:'record'});
+A('r2266','Isaac Laniado Azrrak','','','','other',{sp:['r2264'],src:[fa('I2266','Roffe')],st:'record'});
+A('r2273','Benjamin Levy Hanono','','','','other',{sp:['r2265'],src:[fa('I2273','Roffe')],st:'record'});
+A('r2281','Olga Saade Lobaton','','r2148','r2256','labaton',{sp:['r2282'],src:[fa('I2281','Roffe')],st:'record'});
+A('r2282','Ramon Laniado Azrak','','','','other',{sp:['r2281'],src:[fa('I2282','Roffe')],st:'record'});
+A('r2288','Alicia Saade Lobaton','','r2148','r2256','labaton',{sp:['r2291'],src:[fa('I2288','Roffe')],st:'record'});
+A('r2289','Jaime Saade Lobaton','','r2148','r2256','labaton',{sp:['r2357'],src:[fa('I2289','Roffe')],st:'record'});
+A('r2290','Marcos Saade Lobaton','','r2148','r2256','labaton',{sp:['r2299'],src:[fa('I2290','Roffe')],st:'record'});
+A('r2291','Moises Ini Sasson','','','','other',{sp:['r2288'],src:[fa('I2291','Roffe')],st:'record'});
+A('r2295','Marcos Laniado Husni','','','','other',{sp:['r2358'],src:[fa('I2295','Roffe')],st:'record'});
+A('r2299','Sara Dueck Asse','','','','other',{sp:['r2290'],src:[fa('I2299','Roffe')],st:'record'});
+A('r2303','Rafael Saade Lobaton','','r2148','r2256','labaton',{sp:['r2305'],src:[fa('I2303','Roffe')],st:'record'});
+A('r2304','Jacobo Saade Lobaton','','r2148','r2256','labaton',{sp:['r2308'],src:[fa('I2304','Roffe')],st:'record'});
+A('r2305','Margot Dayan Abadi','','','','other',{sp:['r2303'],src:[fa('I2305','Roffe')],st:'record'});
+A('r2308','Bahie Buzall Ison','','','','other',{sp:['r2304'],src:[fa('I2308','Roffe')],st:'record'});
+A('r2311','Sarah Lobaton Sasson','','r2091','r2094','labaton',{b:'2 Jan 1910',sp:['r2317'],src:[fa('I2311','Roffe')],st:'record'});
+A('r2312','Jose Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2550'],src:[fa('I2312','Roffe')],st:'record'});
+A('r2313','Alberto Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2560'],src:[fa('I2313','Roffe')],st:'record'});
+A('r2314','Marcos Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2567'],src:[fa('I2314','Roffe')],st:'record'});
+A('r2315','Rafael Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2575'],src:[fa('I2315','Roffe')],st:'record'});
+A('r2316','Reyna Sutton Lobaton','','r2311','r2317','labaton',{b:'16 Dec 1943',d:'31 Jan 1986',sp:['r2318'],src:[fa('I2316','Roffe')],st:'record'});
+A('r2317','Salomon Sutton Agami','','','','other',{b:'1 Jan 1904',d:'1 Nov 1987',sp:['r2311'],src:[fa('I2317','Roffe')],st:'record'});
+A('r2318','Isaac Dueck Amkie','','','','other',{sp:['r2316'],src:[fa('I2318','Roffe')],st:'record'});
+A('r2322','Isaac Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2326'],src:[fa('I2322','Roffe')],st:'record'});
+A('r2323','Salvador Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2330'],src:[fa('I2323','Roffe')],st:'record'});
+A('r2324','Moises Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2334'],src:[fa('I2324','Roffe')],st:'record'});
+A('r2325','Linda Sutton Lobaton','','r2311','r2317','labaton',{sp:['r2338'],src:[fa('I2325','Roffe')],st:'record'});
+A('r2326','Lilian Hamul Abadi','','','','other',{sp:['r2322'],src:[fa('I2326','Roffe')],st:'record'});
+A('r2330','Linda Shamosh Tuschi','','','','other',{sp:['r2323'],src:[fa('I2330','Roffe')],st:'record'});
+A('r2334','Adela Shamosh Cattan','','','','other',{sp:['r2324'],src:[fa('I2334','Roffe')],st:'record'});
+A('r2338','Jose Shamosh Tuachi','','','','other',{sp:['r2325'],src:[fa('I2338','Roffe')],st:'record'});
+A('r2342','Yoshua Lobaton Sasson','','r2091','r2094','labaton',{b:'2 Feb 1913',d:'29 Jan 1965',sp:['r2343'],src:[fa('I2342','Roffe')],st:'record'});
+A('r2343','Raquel Abadi Sutton','','','','other',{b:'23 Jun 1922',sp:['r2342'],src:[fa('I2343','Roffe')],st:'record'});
+A('r2344','Lydia Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2345'],src:[fa('I2344','Roffe')],st:'record'});
+A('r2345','Salomon Dabbah','','','','other',{sp:['r2344'],src:[fa('I2345','Roffe')],st:'record'});
+A('r2355','Abraham Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2360'],src:[fa('I2355','Roffe')],st:'record'});
+A('r2356','Jose Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2364'],src:[fa('I2356','Roffe')],st:'record'});
+A('r2357','Lili Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2289'],src:[fa('I2357','Roffe')],st:'record'});
+A('r2358','Paulette Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2295'],src:[fa('I2358','Roffe')],st:'record'});
+A('r2359','Silvia Lobaton Abadi','','r2342','r2343','labaton',{sp:['r2370'],src:[fa('I2359','Roffe')],st:'record'});
+A('r2360','Rosa Corona Kirsh','','','','other',{sp:['r2355'],src:[fa('I2360','Roffe')],st:'record'});
+A('r2364','Jenny Maya Capon','','','','other',{sp:['r2356'],src:[fa('I2364','Roffe')],st:'record'});
+A('r2370','Simon Galante Muzzali','','','','other',{sp:['r2359'],src:[fa('I2370','Roffe')],st:'record'});
+A('r2374','Abraham Lobaton Sasson','','r2091','r2094','labaton',{b:'1 Jan 1918',d:'Jan 1933',src:[fa('I2374','Roffe')],st:'record'});
+A('r2375','Victoria Lobaton Sasson','','r2091','r2094','labaton',{b:'21 Jul 1921',sp:['r2378'],src:[fa('I2375','Roffe')],st:'record'});
+A('r2376','Alicia Lobaton Sasson','','r2091','r2094','labaton',{b:'1 Jan 1924',d:'Jan 1939',src:[fa('I2376','Roffe')],st:'record'});
+A('r2377','Alfonso Lobaton Sasson','','r2091','r2094','labaton',{b:'1 Jan 1926',d:'Mar 1926',src:[fa('I2377','Roffe')],st:'record'});
+A('r2378','Mayyer Levy Zonana','','','','other',{b:'21 Mar 1917',d:'18 Jan 1990',sp:['r2375'],src:[fa('I2378','Roffe')],st:'record'});
+A('r2379','David Levy Lobaton','','r2375','r2378','labaton',{sp:['r2380'],src:[fa('I2379','Roffe')],st:'record'});
+A('r2380','Zequie Dayan Amkie','','','','other',{sp:['r2379'],src:[fa('I2380','Roffe')],st:'record'});
+A('r2550','Bella Levy Pichoto Hamui','','','','other',{sp:['r2312'],src:[fa('I2550','Roffe')],st:'record'});
+A('r256','Rabbi Shalom Hedaya','','','','other',{b:'1863',d:'1945',sp:['r294'],src:[fa('I256','Roffe')],st:'record'});
+A('r2560','Ruth Cattan Masri','','','','other',{sp:['r2313'],src:[fa('I2560','Roffe')],st:'record'});
+A('r2567','Linda Marcos Shabot','','r2046','r2080','labaton',{sp:['r2314'],src:[fa('I2567','Roffe')],st:'record'});
+A('r257','Rabbi Ovadya Hedaya','','r294','r256','labaton',{b:'1890',d:'1969',sp:['r261'],src:[fa('I257','Roffe')],st:'record'});
+A('r2575','Sara Husni Abadi','','','','other',{sp:['r2315'],src:[fa('I2575','Roffe')],st:'record'});
+A('r258','Rabbi Moshe Hedaya','','r294','r256','labaton',{sp:['r264'],src:[fa('I258','Roffe')],st:'record'});
+A('r259','Rabbi Ezra Hedaya','','r294','r256','labaton',{b:'1892',sp:['r265'],src:[fa('I259','Roffe')],st:'record'});
+A('r260','Rena Hedaya','','r294','r256','labaton',{b:'1895',d:'1923',sp:['r266'],src:[fa('I260','Roffe')],st:'record'});
+A('r261','Salha Shrem','','','','other',{b:'1893',d:'1975',sp:['r257'],src:[fa('I261','Roffe')],st:'record'});
+A('r262','Rabbi Isaac Hedaya','','r294','r256','labaton',{b:'1888',d:'1962',sp:['r263'],src:[fa('I262','Roffe')],st:'record'});
+A('r263','Kamar','','','','other',{sp:['r262'],src:[fa('I263','Roffe')],st:'record'});
+A('r264','Malka','','','','other',{sp:['r258'],src:[fa('I264','Roffe')],st:'record'});
+A('r265','Luliye','','','','other',{sp:['r259'],src:[fa('I265','Roffe')],st:'record'});
+A('r266','Rabbi MosheEzra Mizrahi','','','','other',{b:'1863',d:'1955',sp:['r260'],src:[fa('I266','Roffe')],st:'record'});
+A('r267','Rabbi Shalom Isaac Mizrahi','','r260','r266','labaton',{b:'1921',d:'1995',sp:['r275'],src:[fa('I267','Roffe')],st:'record'});
+A('r2702','Jose Anzaret','','','','other',{sp:['r2033'],src:[fa('I2702','Roffe')],st:'record'});
+A('r2707','Emil Stambuli','','','','other',{sp:['r2033'],src:[fa('I2707','Roffe')],st:'record'});
+A('r275','Matilda Abadi Shayo','','','','other',{b:'1920',d:'1990',sp:['r267'],src:[fa('I275','Roffe')],st:'record'});
+A('r276','Yaakov Hedaya','','r259','r265','labaton',{src:[fa('I276','Roffe')],st:'record'});
+A('r277','Avigdor Hedaya','','r259','r265','labaton',{src:[fa('I277','Roffe')],st:'record'});
+A('r278','Shoshana Hedaya','','r259','r265','labaton',{src:[fa('I278','Roffe')],st:'record'});
+A('r279','Yaffa Hedaya','','r259','r265','labaton',{src:[fa('I279','Roffe')],st:'record'});
+A('r280','Levana Hedaya','','r259','r265','labaton',{src:[fa('I280','Roffe')],st:'record'});
+A('r282','Abigail Hedaya','','r259','r265','labaton',{src:[fa('I282','Roffe')],st:'record'});
+A('r283','Navah Hedaya','','r259','r265','labaton',{src:[fa('I283','Roffe')],st:'record'});
+A('r284','Shalom Hedaya','','r258','r264','labaton',{src:[fa('I284','Roffe')],st:'record'});
+A('r285','Mordecai Hedaya','','r258','r264','labaton',{src:[fa('I285','Roffe')],st:'record'});
+A('r286','Schimon Hedaya','','r258','r264','labaton',{src:[fa('I286','Roffe')],st:'record'});
+A('r287','Sarah Hedaya','','r258','r264','labaton',{src:[fa('I287','Roffe')],st:'record'});
+A('r288','Moshe Hedaya','','r262','r263','labaton',{src:[fa('I288','Roffe')],st:'record'});
+A('r289','Shalom Hedaya','','r262','r263','labaton',{src:[fa('I289','Roffe')],st:'record'});
+A('r290','Esther Hedaya','','r257','r261','labaton',{sp:['r295'],src:[fa('I290','Roffe')],st:'record'});
+A('r291','Sarah Hedaya','','r257','r261','labaton',{b:'1912',d:'1999',sp:['r709'],src:[fa('I291','Roffe')],st:'record'});
+A('r292','Shalom Hedaya','','r257','r261','labaton',{b:'1926',sp:['r371'],src:[fa('I292','Roffe')],st:'record'});
+A('r293','Mazal Hedaya','','r257','r261','labaton',{b:'1916',d:'1983',sp:['r716'],src:[fa('I293','Roffe')],st:'record'});
+A('r294','Sarah Labaton','','r299','r300','labaton',{d:'1945',sp:['r256'],src:[fa('I294','Roffe')],st:'record'});
+A('r295','Natan Havuba','','','','other',{sp:['r290'],src:[fa('I295','Roffe')],st:'record'});
+A('r296','Mordecai Labaton','','r299','r300','labaton',{src:[fa('I296','Roffe')],st:'record'});
+A('r297','Veda Labaton','','r299','r300','labaton',{sp:['r328'],src:[fa('I297','Roffe')],st:'record'});
+A('r298','Rafael Labaton','','r299','r300','labaton',{src:[fa('I298','Roffe')],st:'record'});
+A('r299','Rabbi Isaac Labaton','','helphon','r304','labaton',{d:'1912',sp:['r300'],src:[fa('I299','Roffe')],st:'record'});
+A('r300','Rachel Haddad Alfieh','','','','other',{sp:['r299'],src:[fa('I300','Roffe')],st:'record'});
+A('r301','Rabbi Abraham Labaton','','helphon','r304','labaton',{src:[fa('I301','Roffe')],st:'record'});
+A('r302','Rabbi Mordecai Labaton','','helphon','r304','labaton',{d:'1903',sp:['r1602'],src:[fa('I302','Roffe')],st:'record'});
+A('r304','Rachel','','','','other',{sp:['helphon'],src:[fa('I304','Roffe')],st:'record'});
+A('r309','Rachel Labaton','','josephl','','labaton',{sp:['r310'],src:[fa('I309','Roffe')],st:'record'});
+A('r310','Yomtov Yedid Halevi','','','','other',{sp:['r309'],src:[fa('I310','Roffe')],st:'record'});
+A('r311','Eliezer Yedid Halevi','','r309','r310','labaton',{src:[fa('I311','Roffe')],st:'record'});
+A('r312','Isaac Yedid Halevi','','r309','r310','labaton',{src:[fa('I312','Roffe')],st:'record'});
+A('r3245','Mordecai Labaton','','josephl','','labaton',{d:'1897',src:[fa('I3245','Roffe')],st:'record'});
+A('r3246','Nizha Labaton','','r301','','labaton',{sp:['r3248'],src:[fa('I3246','Roffe')],st:'record'});
+A('r3247','Badia Matalon','','r3246','r3248','labaton',{sp:['r3249'],src:[fa('I3247','Roffe')],st:'record'});
+A('r3248','Raphael Matalon','','','','other',{sp:['r3246'],src:[fa('I3248','Roffe')],st:'record'});
+A('r3249','Abraham Hamoi','','','','other',{sp:['r3247'],src:[fa('I3249','Roffe')],st:'record'});
+A('r328','Rabbi Yeshua Attia','','','','other',{sp:['r297'],src:[fa('I328','Roffe')],st:'record'});
+A('r329','Mordecai Attia','','r297','r328','labaton',{sp:['r330'],src:[fa('I329','Roffe')],st:'record'});
+A('r330','Simcha Alegra Husney','','','','other',{sp:['r329'],src:[fa('I330','Roffe')],st:'record'});
+A('r331','Esther Attia','','r329','r330','labaton',{sp:['r429'],src:[fa('I331','Roffe')],st:'record'});
+A('r332','Ada Attia','','r329','r330','labaton',{sp:['r430'],src:[fa('I332','Roffe')],st:'record'});
+A('r333','Matilda Attia','','r329','r330','labaton',{sp:['r431'],src:[fa('I333','Roffe')],st:'record'});
+A('r334','Aliza Attia','','r329','r330','labaton',{sp:['r1191'],src:[fa('I334','Roffe')],st:'record'});
+A('r335','Adina Attia','','r329','r330','labaton',{sp:['r444'],src:[fa('I335','Roffe')],st:'record'});
+A('r336','Eliyahu Attia','','r329','r330','labaton',{b:'1922',sp:['r347'],src:[fa('I336','Roffe')],st:'record'});
+A('r337','Yeshua Attia','','r329','r330','labaton',{sp:['r338'],src:[fa('I337','Roffe')],st:'record'});
+A('r338','Sarah Amiga','','','','other',{sp:['r337'],src:[fa('I338','Roffe')],st:'record'});
+A('r3383','Grace Labaton','','r302','r1602','labaton',{src:[fa('I3383','Roffe')],st:'record'});
+A('r3384','Rachel Labaton','','r302','r1602','labaton',{sp:['r3386'],src:[fa('I3384','Roffe')],st:'record'});
+A('r3385','Mazal Labaton','','r302','r1602','labaton',{src:[fa('I3385','Roffe')],st:'record'});
+A('r3386','Daye','','','','other',{sp:['r3384'],src:[fa('I3386','Roffe')],st:'record'});
+A('r347','Regina Eini Orphali','','','','other',{sp:['r336'],src:[fa('I347','Roffe')],st:'record'});
+A('r3486','Luisa Hanon','','','','other',{b:'Jul 1919',d:'29 Sep 1979',sp:['r1818'],src:[fa('I3486','Roffe')],st:'record'});
+A('r3487','Jacobo Mizrahi','','r1818','r3486','labaton',{sp:['r3490'],src:[fa('I3487','Roffe')],st:'record'});
+A('r3488','Shaul Mizrahi','','r1818','r3486','labaton',{sp:['r3493'],src:[fa('I3488','Roffe')],st:'record'});
+A('r3489','Paulina Mizrahi','','r1818','r3486','labaton',{sp:['r3496','r3503'],src:[fa('I3489','Roffe')],st:'record'});
+A('r3490','Lidia Dascal','','','','other',{sp:['r3487'],src:[fa('I3490','Roffe')],st:'record'});
+A('r3493','Silvia Turyansky','','','','other',{sp:['r3488'],src:[fa('I3493','Roffe')],st:'record'});
+A('r3496','Isaac Baron','','','','other',{b:'Feb 1941',d:'8 Aug 1989',sp:['r3489'],src:[fa('I3496','Roffe')],st:'record'});
+A('r3503','Jorge F. Deutsch','','','','other',{d:'25 Apr 2005',sp:['r3489'],src:[fa('I3503','Roffe')],st:'record'});
+A('r3527','Audrey K Simmonds','','','','other',{sp:['r1404'],src:[fa('I3527','Roffe')],st:'record'});
+A('r371','Esther Sofer','','','','other',{sp:['r292'],src:[fa('I371','Roffe')],st:'record'});
+A('r3773','Moises Bassan','m','','','other',{b:'23 Apr 1916',sp:['r3774'],src:[fa('I3773','Roffe')],st:'record'});
+A('r3774','Joyce Betesh','f','','','other',{b:'6 Oct 1927',src:[fa('I3774','Roffe')],st:'record'});
+A('r4074','Farida Suede','','lunad','suede','labaton',{sp:['r4075'],src:[fa('I4074','Roffe')],st:'record'});
+A('r4075','El Choueke','','','','other',{sp:['r4074'],src:[fa('I4075','Roffe')],st:'record'});
+A('r4076','Jack Choueke','','r4074','r4075','labaton',{sp:['r4077','h132710'],src:[fa('I4076','Roffe')],st:'record'});
+A('r4077','Farida Choueke','','','','other',{sp:['r4076'],src:[fa('I4077','Roffe')],st:'record'});
+A('r429','Israel Has','','','','other',{sp:['r331'],src:[fa('I429','Roffe')],st:'record'});
+A('r430','Abraham Fuchs','','','','other',{sp:['r332'],src:[fa('I430','Roffe')],st:'record'});
+A('r431','Solomon Agea Shvili','','','','other',{d:'Jun 1999',sp:['r333'],src:[fa('I431','Roffe')],st:'record'});
+A('r433','Nat Lazar','','','','other',{sp:['r1199'],src:[fa('I433','Roffe')],st:'record'});
+A('r436','Shimon Shlomo Shalem','','','','other',{sp:['r437'],src:[fa('I436','Roffe')],st:'record'});
+A('r437','Miriam Attia','','r329','r330','labaton',{sp:['r436'],src:[fa('I437','Roffe')],st:'record'});
+A('r444','Israel Yalink','','','','other',{sp:['r335'],src:[fa('I444','Roffe')],st:'record'});
+A('r709','Yehuda Amram Itach','','','','other',{b:'1914',d:'26 Jul 1995',sp:['r291'],src:[fa('I709','Roffe')],st:'record'});
+A('r716','Ezra Nechmad','','','','other',{sp:['r293'],src:[fa('I716','Roffe')],st:'record'});
+A('r7679','Shaul Cohen','m','','','other',{sp:['r7680'],src:[fa('I7679','Roffe')],st:'record'});
+A('r7680','Frieda','f','','','other',{src:[fa('I7680','Roffe')],st:'record'});
+A('r7941','Irving Gindi','','','','other',{b:'22 Apr 1926',d:'28 Jul 1999',sp:['r1402'],src:[fa('I7941','Roffe')],st:'record'});
+A('r8346','Murad Faraj Azrak','m','r8356','r8357','other',{b:'1887',d:'1970',src:[fa('I8346','Roffe')],st:'record'});
+A('r8347','Reina Shalam','f','','','other',{b:'1893',d:'1955',sp:['r8346'],src:[fa('I8347','Roffe')],st:'record'});
+A('r8356','Faraj Azrak Setton','m','','','other',{src:[fa('I8356','Roffe')],st:'record'});
+A('r8357','Farida Alfie Haddad','f','','','other',{sp:['r8356'],src:[fa('I8357','Roffe')],st:'record'});
+A('r99','Rabbi BaruchBen Haim','','','','other',{b:'21 Nov 1921',d:'2 Jun 2005',sp:['r14'],src:[fa('I99','Roffe')],st:'record'});
+
+let P={...base},me='jonah',sel='',scale=.8,openS=new Set,store=null,undo=null,form=null,props={},localOnly=false;
+const hot=window.claude?.hot;
+const kids=i=>Object.values(P).filter(p=>p.f===i||p.m===i),spouses=i=>{const s=new Set(P[i].sp||[]);for(const p of Object.values(P)){if((p.sp||[]).includes(i))s.add(p.id);if(p.f===i&&p.m)s.add(p.m);if(p.m===i&&p.f)s.add(p.f)}return[...s].filter(x=>P[x])};
+const sibs=i=>{const p=P[i];return Object.values(P).filter(q=>q.id!==i&&((p.f&&q.f===p.f)||(p.m&&q.m===p.m)))};
+const yr=s=>(String(s||'').match(/\d{4}/)||[''])[0],life=p=>{if(p.w)return p.w;const c=/about/i.test(p.b||'')?'about ':'',b=yr(p.b)&&c+yr(p.b),d=yr(p.d);return b&&d?b+'–'+d:b?'born '+b:d?'died '+d:''};
+const first=i=>P[i].n.replace(/^Rabbi /,'').split(' ')[0];
+// parent links nothing has yet proved: a relationship whose path crosses one is only proposed
+const WEAK={moshehaim:'whether the Moshe Haim Dabah on farhi.org is Jonah’s great-grandfather',gilsom:'whether Gilsom Labaton was Solomon Eliezer’s daughter',helfon:'whether Mordecai Labaton was Helfon’s father'};
+function weakOn(pth){const out=[];for(let i=1;i<pth.length;i++){const a=pth[i-1],b=pth[i];if(WEAK[a]&&P[a]&&(P[a].f===b||P[a].m===b)&&!out.includes(WEAK[a]))out.push(WEAK[a]);if(WEAK[b]&&P[b]&&(P[b].f===a||P[b].m===a)&&!out.includes(WEAK[b]))out.push(WEAK[b])}return out}
+const weakFor=x=>weakOn(path(x));
+const relFull=x=>{const t=rel(x);return t&&weakFor(x).length?'Proposed — '+t:t};
+const up=i=>{const M=new Map([[i,[i]]]),q=[i];while(q.length){const c=q.shift();for(const a of[P[c].f,P[c].m])if(a&&P[a]&&!M.has(a)){M.set(a,[...M.get(c),a]);q.push(a)}}return M};
+const great=n=>n<1?'':n===1?'great-':n===2?'great-great-':n+'× great-';
+function kin(u,v,s){const g=(m,f,x)=>s==='m'?m:s==='f'?f:x;if(!u&&!v)return'';if(!v)return u===1?g('father','mother','parent'):great(u-2)+g('grandfather','grandmother','grandparent');if(!u)return v===1?g('son','daughter','child'):great(v-2)+g('grandson','granddaughter','grandchild');if(u===1&&v===1)return g('brother','sister','sibling');if(v===1)return great(u-2)+g('uncle','aunt','aunt or uncle');if(u===1)return great(v-2)+g('nephew','niece','niece or nephew');const d=Math.min(u,v)-1,r=Math.abs(u-v);return(['','first','second','third','fourth','fifth','sixth'][d]||d+'th')+' cousin'+(r?r===1?', once removed':r===2?', twice removed':', '+r+' times removed':'')}
+function blood(x){const a=up(me),b=up(x);let best=null;for(const[c,pa]of a)if(b.has(c)){const pb=b.get(c),t=pa.length+pb.length;if(!best||t<best.t)best={t,u:pa.length-1,v:pb.length-1,path:[...pa,...pb.slice(0,-1).reverse()]}}return best}
+const jumps=b=>b.path.some((x,i)=>i&&P[b.path[i-1]].gap&&P[b.path[i-1]].f===x);
+function rel(x){if(x===me)return'The person at the center of this tree';const b=blood(x),o=first(me)+'’s ';if(b&&jumps(b))return'Claimed ancestor of '+first(me)+', link not proven';if(b)return o+kin(b.u,b.v,P[x].s);for(const s of spouses(x)){if(s===me)return o+(P[x].s==='m'?'husband':'wife');const c=blood(s);if(c)return'Married to '+P[s].n+', '+o+kin(c.u,c.v,P[s].s)}return''}
+const path=x=>{let b=blood(x);if(b)return b.path;for(const s of spouses(x))if(b=blood(s))return[...b.path,x];return[]};
+
+// layout: one row per generation; parents are centred over their child, siblings sit on the outer side
+let noU=false;const W=142,Hh=78,G=16,R=136,CH=88;let nodes={};
+const grow=(E,g,l,r)=>{const e=E[g]??=[1e9,-1e9];e[0]=Math.min(e[0],l);e[1]=Math.max(e[1],r)};
+const join=(...bs)=>{const o={items:[],ext:{}};for(const b of bs)if(b){o.items.push(...b.items);for(const g in b.ext)grow(o.ext,g,...b.ext[g])}return o};
+function row(id,side,g){const o={items:[],ext:{},px:0,pid:id},bus=[],put=(it,x,w)=>{o.items.push({...it,x,g,w});grow(o.ext,g,x-w/2,x+w/2);bus.push(x)};
+  const S=sibs(id).sort((a,b)=>(+yr(a.b)||9999)-(+yr(b.b)||9999));
+  if(side==='C'){const all=Object.values(P).filter(p=>p.id===id||S.includes(p));all.forEach((p,i)=>put({id:p.id},(i-(all.length-1)/2)*(W+G),W))}
+  else{put({id},0,W);const d=side==='L'?-1:1;let x=0;if(S.length){if(openS.has(id))for(const q of S)put({id:q.id},x+=d*(W+G),W);put({chip:id,n:S.length},x+d*(W/2+G+CH/2),CH)}}
+  o.bus=bus;return o}
+// everything above a row: the couple, then each partner's own ancestors pushed apart until no row touches
+function above(id,g,bus){const p=P[id],par=[];
+  for(const[k,sd]of[['f','L'],['m','R']]){const q=noU&&P[p[k]]?.st==='claim'?'':p[k];if(P[q]){const w=row(q,sd,g+1);w.anc=above(q,g+1,w.bus);par.push(w)}else if(g<=3&&P[p[k==='f'?'m':'f']])par.push(ghost(id,k,g+1))}
+  if(!par.length&&g>=2&&g<=3)par.push(ghost(id,'both',g+1));if(!par.length)return null;
+  const[F,M]=par;if(M){for(const b of[M,M.anc])if(b)shift(b,W+34);if(F.anc&&M.anc){let sh=0;for(const r in F.anc.ext)if(M.anc.ext[r])sh=Math.max(sh,F.anc.ext[r][1]-M.anc.ext[r][0]+30);if(sh>0){shift(F.anc,-sh/2);shift(M.anc,sh/2)}}}
+  const o=join(F,M,F.anc,M?.anc),star=M?(F.px+M.px)/2:F.px;for(const x of[F,M])if(x?.anc)grow(o.ext,g+1,x.anc.star-8,x.anc.star+8);
+  shift(o,-star);o.star=0;o.items.push({link:id,cx:0,g,bus:null,fx:F.px-star,mx:M?M.px-star:null,F:F.pid,M:M?.pid});return o}
+function block(){const w=row('jonah','C',0),a=above('jonah',0);return a?join(w,a):w}
+function ghost(id,k,g){return{items:[{ghost:id,k,x:0,g,w:W}],ext:{[g]:[-W/2,W/2]},px:0,pid:'g'}}
+function shift(B,d){if('px'in B)B.px+=d;if('star'in B)B.star+=d;for(const i of B.items){if('x'in i)i.x+=d;if(i.link){i.cx+=d;i.fx+=d;if(i.mx!=null)i.mx+=d}}for(const r in B.ext)B.ext[r]=B.ext[r].map(v=>v+d)}
+let WW=0,HH=0;
+function draw(){const B=block(),all=B.items;for(const i of all)if(i.link){const S=i.link==='jonah'?null:sibs(i.link).map(x=>x.id);i.bus=all.filter(n=>n.g===i.g&&(i.link==='jonah'||n.id===i.link||n.chip===i.link||(openS.has(i.link)&&S.includes(n.id)))&&!n.link).map(n=>n.x)}let l=1e9,r=-1e9,t=0;for(const k in B.ext){l=Math.min(l,B.ext[k][0]);r=Math.max(r,B.ext[k][1]);t=Math.max(t,+k)}
+  const pad=60;WW=r-l+pad*2;HH=(t+1)*R+130;const X=x=>x-l+pad,Y=g=>(t-g)*R+40;nodes={};const on=new Set(sel?path(sel):[]);let html='',base1='',gaps='',hi='',stars='';
+  for(const i of all){if(i.link){const y=Y(i.g),py=Y(i.g+1),x=X(i.cx),by=y-24,two=i.mx!=null,jy=two?py+Hh/2:py+Hh;const gp=P[i.link].gap&&P[i.F]?.st==='claim';if(gp){gaps+=`M${x} ${jy}V${y}`;html+=`<div class="gap" style="left:${x-75}px;top:${jy+7}px">${esc(P[i.link].gap)}</div>`;continue}if(two)base1+=`M${X(i.fx)} ${jy}H${X(i.mx)}`;base1+=`M${x} ${jy}V${by}`;for(const b of i.bus)base1+=`M${x} ${by}H${X(b)}V${y}`;
+      if(two)stars+=star(x,jy);const kid=all.filter(n=>n.id&&n.g===i.g&&on.has(n.id)&&i.bus.includes(n.x))[0];if(kid)for(const[pid,px]of[[i.F,i.fx],[i.M,i.mx]])if(on.has(pid))hi+=`M${X(px)} ${jy}H${x}V${by}H${X(kid.x)}V${y}`;
+      const two2=all.filter(n=>n.id&&n.g===i.g&&on.has(n.id)&&i.bus.includes(n.x));if(two2.length===2&&!two2.some(n=>on.has(P[n.id].f)))hi+=`M${X(two2[0].x)} ${y}V${by}H${X(two2[1].x)}V${y}`}
+    else{const x=X(i.x)-i.w/2,y=Y(i.g),st=`style="left:${x}px;top:${y}px"`;if(i.id){const p=P[i.id];nodes[i.id]={x:x+W/2,y:y+Hh/2};html+=`<button class="p ${esc(p.k)} ${p.st==='likely'||p.st==='claim'||p.st==='proposed'?p.st:''} ${p.st==='added'?'added':''} ${p.id===me?'me':''} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" ${st}>${esc(p.n)}<span>${p.st==='proposed'?'proposed ':p.st==='likely'?'likely ':p.st==='claim'?'uncertain, ':''}${esc(life(p))}</span></button>`}
+      else if(i.chip){const o=openS.has(i.chip);html+=`<button class="p chip" data-chip="${esc(i.chip)}" ${st} aria-label="${o?'Hide':'Show'} ${i.n} siblings of ${esc(P[i.chip].n)}">${o?'Hide':'+'+i.n}<span>${i.n>1?'siblings':'sibling'}</span></button>`}
+      else html+=`<button class="p ghost" data-add="${esc(i.ghost)}" data-k="${i.k==='m'?'m':'f'}" ${st}>${i.k==='both'?'Who were '+esc(first(i.ghost))+'’s parents?':'Who was '+esc(first(i.ghost))+'’s '+(i.k==='m'?'mother':'father')+'?'}</button>`}}
+  $('world').innerHTML=`<svg width="${WW}" height="${HH}" aria-hidden="true"><path d="${base1}" fill="none" style="stroke:var(--line)" stroke-width="2.5"/><path d="${gaps}" fill="none" style="stroke:var(--ink)" stroke-width="3" stroke-dasharray="3 6"/><path d="${hi}" fill="none" style="stroke:var(--ink)" stroke-width="7" stroke-linejoin="round"/>${stars}</svg>`+html;size()}
+const star=(x,y)=>`<g transform="translate(${x} ${y})" style="fill:var(--ink)"><rect x="-6" y="-6" width="12" height="12"/><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)"/></g>`;
+const V=$('view');
+function size(){$('size').style.cssText=`width:${Math.max(WW*scale,V.clientWidth)}px;height:${Math.max(HH*scale,V.clientHeight)}px`;$('world').style.cssText=`width:${WW}px;height:${HH}px;transform:translate(${Math.max(0,(V.clientWidth-WW*scale)/2)}px,0) scale(${scale})`}
+function zoom(s,cx=V.clientWidth/2,cy=V.clientHeight/2){const o=scale,x=(V.scrollLeft+cx)/o,y=(V.scrollTop+cy)/o;scale=Math.min(1.7,Math.max(.16,s));size();V.scrollLeft=x*scale-cx;V.scrollTop=y*scale-cy}
+function go(id,smooth=true){const n=nodes[id];if(!n)return;const narrow=innerWidth<900,h=V.clientHeight,ox=Math.max(0,(V.clientWidth-WW*scale)/2);V.scrollTo({left:n.x*scale+ox-(!narrow&&sel?(V.clientWidth-400)/2:V.clientWidth/2),top:n.y*scale-h*(narrow&&sel?.3:id==='jonah'?(narrow?.76:.82):.5),behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+function reveal(id){for(const a of up('jonah').keys())if(a!==id&&sibs(a).some(s=>s.id===id)&&a!=='jonah'&&!up('jonah').has(id))openS.add(a)}
+function pick(id,move=true){if(!P[id])return;if(noU&&P[id].st==='claim')$('unc').click();sel=id;form=null;if(scale<.6)scale=innerWidth<700?.78:1;if(innerWidth<900)document.querySelector('.stage').scrollIntoView({block:'start'});reveal(id);draw();sheet();if(move){const anchor=nodes[id]?id:path(id).filter(x=>nodes[x]).pop();if(anchor)requestAnimationFrame(()=>go(anchor))}}
+const names=(t,a)=>a.length?`<div class="grp"><b>${t}</b><div class="names">${a.map(i=>`<button data-id="${esc(i)}">${esc(P[i].n)}</button>`).join('')}</div></div>`:'';
+function sheet(){const s=$('sheet');if(!sel&&!form){s.hidden=true;return}s.hidden=false;if(form)return sheetForm();const p=P[sel],pt=path(sel),S={told:'From Jonah',record:'On record',likely:'Likely, from a single source or a close match',claim:'Uncertain, tradition or unproven link',added:'Added by the family, reviewed',proposed:'Proposed by the family, waiting for review'}[p.st]||'';
+  const wk=weakFor(sel),W=wk.length?`<p class="warn">This relationship is not proved. It depends on ${wk.map(esc).join(', and on ')}.</p>`:'';
+  const prov=(p.st==='proposed'||p.st==='added')?`<p class="warn">${p.st==='proposed'?'Waiting for review.':'Added by the family.'} ${p.by?'Sent in by '+esc(p.by)+'. ':''}${p.at?'On '+esc(p.at)+'. ':''}${p.why?'<br>How they know: '+esc(p.why):''}</p>`:'';
+  const when=(d,pl)=>[d,pl].filter(Boolean).map(esc).join(', ');
+  s.innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>${esc(p.n)}</h2><p class="rel">${esc(relFull(sel))}${p.st==='proposed'?' <span class="tag">proposed</span>':p.st==='added'?' <span class="tag">added</span>':''}</p>${W}<dl>${p.aka?`<dt>Also</dt><dd>${esc(p.aka)}</dd>`:''}${p.b||p.bp?`<dt>Born</dt><dd>${when(p.b,p.bp)}</dd>`:''}${p.d||p.dp?`<dt>Died</dt><dd>${when(p.d,p.dp)}</dd>`:''}${p.w&&!p.b&&!p.d?`<dt>Lived</dt><dd>${esc(p.w)}</dd>`:''}<dt>Basis</dt><dd>${S}</dd></dl>${p.note?`<p>${esc(p.note)}</p>`:''}${prov}
+  ${pt.length>2?names('How they connect',pt):''}${names('Parents',[p.f,p.m].filter(x=>P[x]))}${names('Married to',spouses(sel))}${names('Siblings',sibs(sel).map(x=>x.id))}${names('Children',kids(sel).map(x=>x.id))}
+  ${p.src?.length?`<p>Source: ${p.src.filter(x=>/^https:/.test(x[1])).map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join(', ')}</p>`:''}
+  <div class="names"><button data-edit>Suggest a correction</button>${P[p.f]?'':'<button data-new="f">Add father</button>'}${P[p.m]?'':'<button data-new="m">Add mother</button>'}<button data-new="sib">Add sibling</button><button data-new="sp">Add spouse</button><button data-new="kid">Add child</button>${p.st==='added'&&store?'<button data-del>Remove</button>':''}</div>
+  ${sel!==me?`<button class="b" data-me>Show how everyone relates to ${esc(first(sel))}</button>`:''}`;s.scrollTop=0}
+function sheetForm(){const f=form,p=f.v,lab={f:'Father of ',m:'Mother of ',sib:'Brother or sister of ',sp:'Husband or wife of ',kid:'Child of '};
+  $('sheet').innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>${f.how==='edit'?'Edit '+esc(P[f.of].n):lab[f.how]+esc(P[f.of].n)}</h2><form id="frm">
+  <label>Full name<input id="fn" required maxlength="80" value="${esc(p.n)}"></label><label>Also known as<input id="faka" maxlength="120" value="${esc(p.aka)}"></label>
+  ${f.how==='f'||f.how==='m'?'':`<label>Shown as<select id="fs"><option value="">Not sure</option><option value="m" ${p.s==='m'?'selected':''}>Man</option><option value="f" ${p.s==='f'?'selected':''}>Woman</option></select></label>`}
+  <div class="two"><label>Born<input id="fb" maxlength="40" placeholder="1905 or 5 Mar 1905" value="${esc(p.b)}"></label><label>Birthplace<input id="fbp" maxlength="80" value="${esc(p.bp)}"></label><label>Died<input id="fd" maxlength="40" value="${esc(p.d)}"></label><label>Place of death<input id="fdp" maxlength="80" value="${esc(p.dp)}"></label></div>
+  <label>Notes<textarea id="fnote" rows="4" maxlength="1500">${esc(p.note)}</textarea></label>
+  <label>How do you know? A document, a photo, who told you<textarea id="fsrc" rows="3" maxlength="800" required placeholder="My grandmother’s ketubah, dated 1948">${esc(f.src||'')}</textarea></label>
+  <label>Your name<input id="fby" maxlength="60" required value="${esc(f.by||'')}"></label>
+  <p style="font-size:15px;color:var(--soft);margin:0">${store?'This goes to Jonah for review. Everyone who can open this page will see it marked as proposed.':'This copy has no shared storage, so it is saved in this browser only. Use Download these additions to send it on.'}</p>
+  <div class="names" style="gap:10px"><button class="b main" type="submit">${f.how==='edit'?'Send the correction':'Send for review'}</button></div></form>`}
+const openForm=(of,how)=>{sel=of;form={of,how,v:how==='edit'?{...P[of]}:{},src:'',by:whoAmI()};draw();sheet();if(innerWidth>900)$('fn').focus()};
+const WHO='kd-who';const whoAmI=()=>{try{return localStorage.getItem(WHO)||''}catch{return''}};
+const grab=()=>{for(const[k,i]of[['n','fn'],['aka','faka'],['b','fb'],['bp','fbp'],['d','fd'],['dp','fdp'],['note','fnote'],['s','fs']])if($(i))form.v[k]=$(i).value.trim();if($('fsrc'))form.src=$('fsrc').value.trim();if($('fby'))form.by=$('fby').value.trim()};
+let tt;function toast(m,u){clearTimeout(tt);undo=u||null;const t=$('toast');t.textContent=m;if(u){const b=document.createElement('button');b.textContent='Undo';b.onclick=async()=>{const x=undo;undo=null;t.hidden=true;try{await x()}catch{toast('Could not undo that.')}};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,u?9000:5000)}
+const clean=p=>JSON.parse(JSON.stringify(p)),custom={};
+async function write(list,msg){const old=list.map(p=>[p.id,custom[p.id]?clean(custom[p.id]):null]);try{for(const p of list)await store.doc('people/'+p.id).set(clean(p));toast(msg,async()=>{for(const[i,o]of old)o?await store.doc('people/'+i).set(o):await store.doc('people/'+i).delete()});return true}catch(e){toast(e?.code==='invalid_argument'?'Only Jonah can approve an addition into the tree.':'That didn’t save. Try again in a moment.');return false}}
+const LS='kd-proposals-v1';
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch{return{}}};
+const lsPut=o=>{try{localStorage.setItem(LS,JSON.stringify(o));return true}catch{return false}};
+const today=()=>new Date().toISOString().slice(0,10);
+// a proposal becomes a person only while it is pending; accepted ones live in the people collection
+function mk(q){const x=P[q.of];if(!x||!q.v||!q.v.n||q.how==='edit')return null;
+  const p={id:q.id,f:'',m:'',sp:[],src:[],st:'proposed',s:q.v.s||'',k:'other',n:q.v.n,aka:q.v.aka||'',b:q.v.b||'',bp:q.v.bp||'',d:q.v.d||'',dp:q.v.dp||'',note:q.v.note||'',by:q.by||'',at:q.at||'',why:q.src||''};
+  const sp=spouses(q.of)[0]||'';
+  if(q.how==='f'||q.how==='m'){p.s=q.how==='f'?'m':'f';if(q.how==='f')p.k=x.k}
+  if(q.how==='sib'){p.f=x.f;p.m=x.m;p.k=x.k}
+  if(q.how==='sp')p.sp=[q.of];
+  if(q.how==='kid'){const dad=x.s!=='f';p[dad?'f':'m']=q.of;p[dad?'m':'f']=sp;p.k=(P[p.f]||{}).k||x.k}
+  return p}
+async function putProp(q){if(store){await store.doc('proposals/'+q.id).set(clean(q));return true}
+  const o=lsGet();o[q.id]=clean(q);if(!lsPut(o))return false;props=o;merge();queue();return true}
+async function submit(){grab();const f=form,v=f.v;
+  if(!v.n){toast('A name is needed.');return}
+  if(!f.src){toast('Please say how you know this, even if it is just who told you.');return}
+  if(!f.by){toast('Please put your name, so the family knows who sent it in.');return}
+  if(f.how==='sib'&&!P[f.of].f&&!P[f.of].m){toast('Add a parent first, so the siblings have someone to share.');return}
+  try{localStorage.setItem(WHO,f.by)}catch{}
+  const btn=document.querySelector('#frm [type=submit]');btn.disabled=true;btn.textContent='Sending…';
+  const q={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),state:'pending',how:f.how,of:f.of,v:clean(v),src:f.src,by:f.by,at:today()};
+  try{await putProp(q)}
+  catch(e){btn.disabled=false;btn.textContent='Send for review';toast(e&&e.code==='invalid_argument'?'You can look but not add. Ask Jonah for contributor access to this page.':'That did not send. Try again in a moment.');return}
+  form=null;merge();queue();pick(q.id in P?q.id:f.of);
+  toast(store?'Sent to Jonah for review.':'Saved in this browser only. Use Download these additions to send it on.')}
+async function decide(id,ok,why){const q=props[id];if(!q||q.state!=='pending')return;
+  const x=P[q.of];
+  if(ok){let list=[];
+    if(q.how==='edit'){if(!x)return;list=[{...x,...q.v,id:q.of,st:'added',by:q.by,at:q.at,why:q.src}]}
+    else{const p=mk(q);if(!p)return;p.st='added';list=[p];
+      if(q.how==='f'||q.how==='m')list.push({...x,[q.how]:p.id})}
+    if(!store){toast('Approving needs the shared copy of this page.');return}
+    if(!await write(list,'Added '+(q.v.n||''))) return;
+    for(const p of list)custom[p.id]=p}
+  const nq={...q,state:ok?'accepted':'declined',decidedAt:today(),reason:why||''};
+  try{await putProp(nq)}catch(e){toast(e&&e.code==='invalid_argument'?'Only Jonah can review additions.':'That did not save.');return}
+  if(store)props[id]=nq;
+  merge();queue();if(!ok)toast('Marked as declined. It stays in the record below.')}
+function dl(name,text){try{const b=new Blob([text],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return true}catch{return false}}
+function queue(){const all=Object.values(props).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  const pend=all.filter(q=>q.state==='pending'),done=all.filter(q=>q.state!=='pending');
+  $('qnote').textContent=store
+    ?'Anyone Jonah has given contributor access to this page can add a person here. Additions show up in the tree at once, outlined and marked proposed, and stay that way until Jonah approves them. Nothing proposed goes into the Ancestry download.'
+    :'This copy has no shared storage, so anything added here is saved in this browser only and nobody else can see it. Use Download these additions and send the file to Jonah, who can import it into the shared copy.';
+  const lab={f:'father of',m:'mother of',sib:'brother or sister of',sp:'husband or wife of',kid:'child of',edit:'a correction to'};
+  const card=q=>{const who=P[q.of]?P[q.of].n:q.of;
+    return `<div class="q ${q.state==='pending'?'':'done'}"><h3>${esc(q.v.n||'(no name)')} <span class="qst" style="color:var(--${q.state==='declined'?'soft':'prop'})">${q.state==='pending'?'waiting for review':q.state}</span></h3>
+    <dl><dt>Relationship</dt><dd>${esc(lab[q.how]||q.how)} ${esc(who)}</dd>
+    ${q.v.b||q.v.bp?`<dt>Born</dt><dd>${esc([q.v.b,q.v.bp].filter(Boolean).join(', '))}</dd>`:''}
+    ${q.v.d||q.v.dp?`<dt>Died</dt><dd>${esc([q.v.d,q.v.dp].filter(Boolean).join(', '))}</dd>`:''}
+    ${q.v.note?`<dt>Notes</dt><dd>${esc(q.v.note)}</dd>`:''}
+    <dt>How they know</dt><dd>${esc(q.src||'')}</dd>
+    <dt>Sent in by</dt><dd>${esc(q.by||'')}${q.at?' on '+esc(q.at):''}</dd>
+    ${q.decidedAt?`<dt>Reviewed</dt><dd>${esc(q.decidedAt)}${q.reason?', '+esc(q.reason):''}</dd>`:''}</dl>
+    ${q.state==='pending'?`<div class="names"><button data-ok="${esc(q.id)}">Approve</button><button data-no="${esc(q.id)}">Decline</button>${P[q.id]?`<button data-id="${esc(q.id)}">Show in the tree</button>`:''}</div>`:''}</div>`};
+  $('qlist').innerHTML=(pend.length?pend.map(card).join(''):'<p>Nothing is waiting for review.</p>')+
+    (done.length?`<h3 style="margin-top:14px">Already reviewed</h3>`+done.map(card).join(''):'');
+  $('expp').hidden=!all.length}
+function merge(){P={...base};for(const i in custom)if(custom[i]&&custom[i].n)P[i]={sp:[],src:[],k:'other',...custom[i],id:i};
+  for(const i in props){const q=props[i];if(!q||q.state!=='pending')continue;const p=mk(q);if(!p)continue;P[i]=p;
+    if((q.how==='f'||q.how==='m')&&P[q.of]&&!P[P[q.of][q.how]])P[q.of]={...P[q.of],[q.how]:i}}
+  if(sel&&!P[sel])sel='';if(!P[me])me='jonah';draw();dir()}
+function dir(){const fam=[['kazam','Kazam'],['dabah','Dabah'],['labaton','Labaton'],['silver','Silverstein'],['brenman','Brenman and Altshuler'],['dayan','Dayan, partly tradition'],['other','Married in and other families']],all=Object.values(P);$('count').textContent=all.length+' people';
+  $('dir').innerHTML=fam.map(([k,t])=>{const l=all.filter(p=>(fam.some(f=>f[0]===p.k)?p.k:'other')===k).sort((a,b)=>a.n.replace(/^Rabbi /,'').localeCompare(b.n.replace(/^Rabbi /,'')));return l.length?`<details data-k="${k}" ${foldO.has(k)?'open':''}><summary>${t} (${l.length})</summary>${l.map(p=>`<button data-id="${esc(p.id)}">${esc(p.n)}<small>${esc(p.id===me?'':rel(p.id))}</small></button>`).join('')}</details>`:''}).join('')}
+const foldO=new Set(innerWidth>700?['kazam','dabah','labaton','silver','brenman','dayan','other']:['kazam']);$('dir').addEventListener('toggle',e=>{const k=e.target.dataset.k;e.target.open?foldO.add(k):foldO.delete(k)},true);
+$('bars').innerHTML=[['dayan','Dayan',10,'Ovadia’s daughter married Mordecai Labaton in Aleppo. The family’s own tradition runs on to King David, but that part is not proven.'],['labaton','Labaton',9,'Rabbis in Aleppo since the 1700s, with an unproven link to a rabbi there in 1525. Solomon and Sarah left for Rosario, Argentina, and their daughter Gilsom married Haim Dabah.'],['dabah','Dabah',5,'Aleppo to New York. Haim and Gilsom’s children were born in Aleppo, New York and Panama City before the last son arrived in Aleppo in 1924.'],['silver','Silverstein',4,'Vilna to Havana to New York. Max ran a shoe factory in Cuba, and his sons built Nina Footwear in Manhattan.'],['brenman','Brenman and Altshuler',4,'Bonnie’s family. Jacob Altshuler left Russia for Paterson, New Jersey, where Rosalind grew up before she married Morris Brenman.'],['kazam','Kazam',3,'Once spelled Khazzam. Reaches Khedoori, born in 1905, and his wife Daisy. The family likely came from Baghdad.']].map(([k,n,g,t])=>`<div class="row"><div><h3>${n}<span>${g} generations back</span></h3><div class="t" style="background:var(--${k});width:${g*10}%"></div></div><p>${t}</p></div>`).join('');
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.id){$('hits').hidden=true;const far=t.closest('#dir');if(far)$('view').scrollIntoView({block:'center'});pick(d.id)}
+  else if(d.chip){const i=d.chip,b=nodes[i];openS.has(i)?openS.delete(i):openS.add(i);const sx=V.scrollLeft-b.x*scale,sy=V.scrollTop-b.y*scale;draw();V.scrollLeft=nodes[i].x*scale+sx;V.scrollTop=nodes[i].y*scale+sy}
+  else if(d.add){openForm(d.add,d.k)}
+  else if('close'in d){sel='';form=null;draw();sheet()}else if('edit'in d)openForm(sel,'edit');else if(d.new)openForm(sel,d.new);
+  else if('me'in d){me=sel;draw();dir();sheet();toast('Now showing relations to '+first(me))}
+  else if(d.ok){decide(d.ok,true)}
+  else if(d.no){const why=prompt('Why is it being declined? This is kept with the record.')||'';decide(d.no,false,why)}
+  else if('del'in d){const p=P[sel];const was=clean(p),links=Object.values(P).filter(x=>x.f===p.id||x.m===p.id).map(clean);(async()=>{try{for(const x of links)await store.doc('people/'+x.id).set({...x,f:x.f===p.id?'':x.f,m:x.m===p.id?'':x.m});await store.doc('people/'+p.id).delete();delete custom[p.id];sel='';sheet();toast('Removed '+p.n,async()=>{await store.doc('people/'+was.id).set(was);for(const x of links)await store.doc('people/'+x.id).set(x)})}catch{toast('That didn’t save. Try again in a moment.')}})()}});
+document.addEventListener('submit',e=>{e.preventDefault();submit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('hits').hidden=true;if(sel||form){sel='';form=null;draw();sheet()}}});
+$('home').onclick=()=>{scale=innerWidth<700?.78:1;me='jonah';sel='';form=null;draw();dir();sheet();go('jonah')};
+$('fit').onclick=()=>{zoom(Math.min(V.clientWidth/WW,V.clientHeight/HH));V.scrollLeft=(WW*scale-V.clientWidth)/2;V.scrollTop=0};
+$('sibs').onclick=()=>{const has=[...up('jonah').keys()].filter(i=>i!=='jonah'&&sibs(i).length),o=has.every(i=>openS.has(i));openS=new Set(o?[]:has);$('sibs').textContent=o?'Open siblings':'Close siblings';$('sibs').setAttribute('aria-pressed',!o);draw();go(sel&&nodes[sel]?sel:'jonah',false)};
+$('unc').onclick=()=>{noU=!noU;$('unc').textContent=noU?'Show uncertain':'Hide uncertain';$('unc').setAttribute('aria-pressed',noU);if(noU&&sel&&P[sel].st==='claim'){sel='';sheet()}const t=nodes.jonah;const sx=V.scrollLeft-t.x*scale,sy=V.scrollTop-t.y*scale;draw();V.scrollLeft=nodes.jonah.x*scale+sx;V.scrollTop=nodes.jonah.y*scale+sy};
+$('newp').onclick=()=>{$('q').scrollIntoView({block:'center'});$('q').focus();toast('Find the relative they belong to, then use Add father, Add sibling, Add child and so on.')};
+$('expp').onclick=()=>{const n='Kazam-Dabah additions.json',t=JSON.stringify({kind:'kazam-dabah-proposals',v:1,at:today(),items:Object.values(props)},null,1);if(!dl(n,t))toast('The download was blocked by the browser.')};
+$('impp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{const o=JSON.parse(await f.text());const items=Array.isArray(o)?o:o.items;if(!Array.isArray(items))throw 0;
+    let n=0;for(const q of items){if(!q||!q.id||!q.v||!q.v.n||!q.of)continue;if(props[q.id])continue;await putProp({state:'pending',...q});n++}
+    if(store){}else{props=lsGet()}merge();queue();toast(n?'Brought in '+n+(n===1?' addition.':' additions.'):'Nothing new in that file.')}
+  catch{toast('That file could not be read.')}};
+$('in').onclick=()=>zoom(scale*1.25);$('out').onclick=()=>zoom(scale/1.25);
+V.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=V.getBoundingClientRect();zoom(scale*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+let pin=null;V.addEventListener('touchmove',e=>{if(e.touches.length!==2){pin=null;return}e.preventDefault();const[a,b]=e.touches,r=V.getBoundingClientRect(),D=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pin)zoom(scale*D/pin,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);pin=D},{passive:false});V.addEventListener('touchend',()=>pin=null);
+let dr=null;V.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('button'))dr=[e.clientX,e.clientY,V.scrollLeft,V.scrollTop],V.classList.add('drag')});addEventListener('pointermove',e=>{if(dr){V.scrollLeft=dr[2]-e.clientX+dr[0];V.scrollTop=dr[3]-e.clientY+dr[1]}});addEventListener('pointerup',()=>{dr=null;V.classList.remove('drag')});
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),h=$('hits');if(!q){h.hidden=true;return}const l=Object.values(P).filter(p=>(p.n+' '+(p.aka||'')).toLowerCase().includes(q)).slice(0,12);h.innerHTML=l.map(p=>`<button data-id="${esc(p.id)}">${esc(p.n)}<small>${esc(rel(p.id))}</small></button>`).join('')||'<p style="padding:12px 14px">No one by that name yet.</p>';h.hidden=false};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('hits').hidden=true});
+new ResizeObserver(()=>size()).observe(V);
+
+function gedcom(){const OUT=p=>p.st==='claim'||p.st==='proposed';const N=Object.values(P).filter(p=>!OUT(p)),K=i=>P[i]&&!OUT(P[i]);const o=['0 HEAD','1 SOUR FamilyTree','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8'],F={},x=s=>String(s).replace(/[\r\n]+/g,' ').replace(/@/g,'@@'),key=(f,m)=>(f||'')+'|'+(m||''),fam=(f,m)=>F[key(f,m)]??={f,m,c:[],id:0};
+  for(const p of N){if(K(p.f)||K(p.m))fam(K(p.f)?p.f:'',P[p.m]?p.m:'').c.push(p.id);for(const s of p.sp||[])if(P[s]){const m=p.s==='f'?s:p.id,w=p.s==='f'?p.id:s;fam(m,w)}}
+  const L=Object.values(F);L.forEach((f,i)=>f.id=i+1);const dt=s=>x(s).replace(/^About/i,'ABT').replace(/^(\d{4}) or (\d{4})$/,'BET $1 AND $2').toUpperCase();
+  for(const p of N){const w=p.n.replace(/^Rabbi /,'').split(' '),sn=w.length>1?w.pop():'';o.push(`0 @I${p.id}@ INDI`,`1 NAME ${x(w.join(' '))} /${x(sn)}/`);if(p.s)o.push('1 SEX '+p.s.toUpperCase());if(/^Rabbi /.test(p.n))o.push('1 TITL Rabbi');for(const[t,d,l]of[['BIRT',p.b,p.bp],['DEAT',p.d,p.dp]])if(d||l){o.push('1 '+t);if(d)o.push('2 DATE '+(p.st==='likely'?'EST ':'')+dt(d));if(l)o.push('2 PLAC '+x(l))}
+    const n=[p.st==='likely'?'Likely, not proven.':'',p.aka?'Also known as '+p.aka+'.':'',p.note||''].filter(Boolean).join(' ');if(n){const c=x(n).match(/.{1,180}/g);o.push('1 NOTE '+c[0],...c.slice(1).map(s=>'2 CONC '+s))}for(const f of L){if(f.c.includes(p.id))o.push(`1 FAMC @F${f.id}@`);if(f.f===p.id||f.m===p.id)o.push(`1 FAMS @F${f.id}@`)}}
+  for(const f of L){o.push(`0 @F${f.id}@ FAM`);if(f.f)o.push(`1 HUSB @I${f.f}@`);if(f.m)o.push(`1 WIFE @I${f.m}@`);for(const c of f.c)o.push(`1 CHIL @I${c}@`)}return[...o,'0 TRLR'].join('\n')+'\n'}
+
+function start(s){if(s?.scale){scale=s.scale;openS=new Set(s.open);me=s.me in P?s.me:'jonah';sel=s.sel in P?s.sel:'';form=s.form&&P[s.form.of]?s.form:null}else scale=innerWidth<700?.78:1;draw();dir();sheet();if(s?.scale){V.scrollLeft=s.x;V.scrollTop=s.y}else go('jonah',false)}
+hot?.snapshot(()=>{if(form&&$('frm'))grab();return{scale,open:[...openS],me,sel,form,x:V.scrollLeft,y:V.scrollTop}});
+hot?.ready?hot.ready(start):start(hot?.data);
+props=lsGet();if(Object.keys(props).length){localOnly=true;merge()}queue();
+let dbTimer=setTimeout(()=>{if(!store)queue()},10000);
+if(window.claude?.use){claude.use('db').then(db=>{if(!db){queue();return}clearTimeout(dbTimer);store=db;
+  const keep=()=>{const x=V.scrollLeft,y=V.scrollTop;merge();queue();V.scrollLeft=x;V.scrollTop=y;if(!form)sheet()};
+  db.collection('people').onSnapshot(q=>{for(const i in custom)delete custom[i];q.docs.forEach(d=>custom[d.id]=clean(d.data()));keep()},()=>{if(!form)sheet()});
+  db.collection('proposals').onSnapshot(q=>{props={};q.docs.forEach(d=>props[d.id]=clean(d.data()));keep()},()=>{});});
+claude.use('downloads').then(d=>{if(!d)return;$('ged').hidden=false;$('ged').onclick=async()=>{try{await d.save({filename:'Kazam-Dabah family tree.ged',data:gedcom()})}catch{toast('The download was cancelled.')}}})}
+}
+</script>
+</body>
+</html>
