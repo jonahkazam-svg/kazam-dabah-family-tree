@@ -1,20 +1,29 @@
 # Kazam–Dabah family tree
 
-A private record of Jonah Kazam's family: an interactive tree, a GEDCOM export, and research notes
-with sources and the parts that are still unproven.
+A record of Jonah Kazam's family: an interactive tree, a GEDCOM export, and research notes with
+sources and the parts that are still unproven. This repository is public and GitHub Pages serves the
+tree; see Privacy at the end for what that means. **Additions made on the Pages copy are saved in
+that one browser and reach nobody** — see Adding people.
 
 ## What is here
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The interactive tree. One self-contained page, no build step: open it in a browser. 733 people. |
-| `kazam-dabah.ged` | GEDCOM 5.5.1 export: 733 individuals, 516 families. Imports into Ancestry, MyHeritage, Geni or any desktop program. People marked uncertain or proposed are left out. |
+| `index.html` | The interactive tree. One self-contained page, no build step: open it in a browser. 735 people. |
+| `kazam-dabah.ged` | GEDCOM 5.5.1 export: 735 individuals, 518 families. Imports into Ancestry, MyHeritage, Geni or any desktop program. People marked uncertain or proposed are left out. |
 | `cousins-abroad.md` | The research report on possible relatives outside the United States and Israel, with sources, routes and what each record does and does not show. |
 
 ## What is established and what is not
 
-Only the last four generations are established from the family itself. Everything older is a **route
-the records suggest and nothing yet proves.**
+Only the generations the family itself can vouch for are established. Everything older is a **route
+the records suggest and nothing yet proves**, and relationships along it are labelled *Proposed* in
+the tree, naming the link they depend on.
+
+On the Kazam side the line reaches Khedoori, his wife Daisy, his mother Toba and Daisy's mother
+Georgette. All four come from family memory, none from a record, and no father is known for either
+Khedoori or Daisy. A death index entry and a cemetery entry for a man of the same name suggest a
+birth around 1905 and an Iraqi burial society; neither has been shown to be him, so no birth year
+and no country of origin is established.
 
 The pivot is this: farhi.org records a Moshe Haim Dabah, son of Gilsom Labaton and Haim Rahamim
 Dabah. **If** that Moshe Haim is Jonah's great-grandfather, then Gilsom would be a proposed
